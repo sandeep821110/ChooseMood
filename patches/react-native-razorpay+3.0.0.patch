@@ -1,0 +1,18 @@
+diff --git a/node_modules/react-native-razorpay/android/src/main/java/com/razorpay/rn/Utils.java b/node_modules/react-native-razorpay/android/src/main/java/com/razorpay/rn/Utils.java
+index 0956740..e444d7f 100644
+--- a/node_modules/react-native-razorpay/android/src/main/java/com/razorpay/rn/Utils.java
++++ b/node_modules/react-native-razorpay/android/src/main/java/com/razorpay/rn/Utils.java
+@@ -29,8 +29,12 @@ public class Utils {
+ 					object.put(key, readableMap.getBoolean(key));
+ 					break;
+ 				case Number:
+-					object.put(key, readableMap.getDouble(key));
++					double numVal = readableMap.getDouble(key);
++					if (numVal == Math.floor(numVal) && !Double.isInfinite(numVal)) {
++						object.put(key, (int) numVal);
++					} else {
++						object.put(key, numVal);
++					}
+ 					break;
+ 				case String:
+ 					object.put(key, readableMap.getString(key));
