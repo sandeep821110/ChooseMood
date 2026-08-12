@@ -80,7 +80,7 @@ const InvoiceScreen = () => {
           .total-row .value { color:#1F2937; font-size:14px; font-weight:700; }
           .grand-total { display:flex; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:2px solid #D1D5DB; }
           .grand-total .label { font-size:18px; font-weight:900; color:#111827; }
-          .grand-total .value { font-size:22px; font-weight:900; color:#2563EB; }
+          .grand-total .value { font-size:22px; font-weight:900; color:#7C3AED; }
           .footer { text-align:center; margin-top:40px; color:#9CA3AF; font-size:12px; }
           .badge { display:inline-block; padding:4px 12px; border-radius:20px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:1px; }
           .badge-paid { background:#D1FAE5; color:#065F46; }
@@ -190,7 +190,7 @@ const InvoiceScreen = () => {
     return (
       <SafeAreaView style={tw`flex-1 bg-white`}>
         <View style={tw`flex-1 justify-center items-center`}>
-          <ActivityIndicator size="large" color="#3B82F6" />
+          <ActivityIndicator size="large" color="#7C3AED" />
         </View>
       </SafeAreaView>
     )
@@ -202,7 +202,7 @@ const InvoiceScreen = () => {
         <View style={tw`flex-1 justify-center items-center px-6`}>
           <Icon name="document-text-outline" size={64} color="#D1D5DB" />
           <Text style={tw`text-red-500 font-bold text-center mt-4 mb-4`}>{error}</Text>
-          <TouchableOpacity onPress={fetchInvoice} style={tw`bg-blue-600 px-8 py-3 rounded-xl`}>
+          <TouchableOpacity onPress={fetchInvoice} style={tw`bg-rose-500 px-8 py-3 rounded-xl shadow-md shadow-rose-500/30`}>
             <Text style={tw`text-white font-bold`}>Retry</Text>
           </TouchableOpacity>
         </View>
@@ -225,7 +225,7 @@ const InvoiceScreen = () => {
         <TouchableOpacity
           onPress={handleDownloadPDF}
           disabled={downloading}
-          style={tw`${downloading ? 'bg-gray-300' : 'bg-blue-600'} px-4 py-2.5 rounded-xl flex-row items-center`}
+          style={tw`${downloading ? 'bg-gray-300' : 'bg-rose-500'} px-4 py-2.5 rounded-xl flex-row items-center shadow-md shadow-rose-500/30`}
         >
           {downloading ? (
             <ActivityIndicator size="small" color="white" />
@@ -309,7 +309,7 @@ const InvoiceScreen = () => {
           <View style={tw`h-px bg-gray-100 my-3`} />
           <View style={tw`flex-row justify-between`}>
             <Text style={tw`text-gray-900 text-lg font-black`}>Total</Text>
-            <Text style={tw`text-blue-600 text-xl font-black`}>₹{invoice.billing.total}</Text>
+            <Text style={tw`text-rose-500 text-xl font-black`}>₹{invoice.billing.total}</Text>
           </View>
         </View>
 

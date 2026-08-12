@@ -35,6 +35,10 @@
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>ChooseMood needs access to your photo library so you can attach images to your product reviews.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>ChooseMood needs access to your camera so you can add photos to your product reviews.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>BootSplash</string>
 	<key>UIRequiredDeviceCapabilities</key>

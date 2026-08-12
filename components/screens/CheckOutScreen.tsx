@@ -93,8 +93,6 @@ const CheckOutScreen = () => {
 
     setIsPlacingOrder(true);
     try {
-      const finalTotal = Math.max(0, Math.round(total - discountAmount));
-
       const orderData = {
         items: cartItems.map(item => {
           const rawImg = item.productId?.imageUrl || item.productId?.image || item.image || item.imageUrl;
@@ -116,11 +114,9 @@ const CheckOutScreen = () => {
           pincode: selectedAddress.pincode,
           phone: selectedAddress.phoneNumber,
         },
-        totalAmount: finalTotal,
-        shippingPrice: shipping,
-        itemsPrice: subtotal,
         couponCode: appliedCoupon?.code || null,
-        couponDiscount: discountAmount || 0,
+        // NOTE: no client-computed totals are passed. The backend (order-service)
+        // computes amounts authoritatively from the items on the server.
       };
 
       navigation.navigate('Payment', { orderData });
@@ -134,7 +130,7 @@ const CheckOutScreen = () => {
   return (
     <SafeAreaView style={tw`flex-1 bg-white`} edges={['top']}>
       {/* Gradient Header */}
-      <View style={tw`bg-blue-600 pb-8 rounded-b-[32px] shadow-lg px-6 pt-4`}>
+      <View style={tw`bg-rose-500 pb-8 rounded-b-[32px] shadow-lg px-6 pt-4`}>
         <View style={tw`flex-row items-center`}>
           <TouchableOpacity
             onPress={() => navigation.goBack()}
@@ -144,7 +140,7 @@ const CheckOutScreen = () => {
           </TouchableOpacity>
           <View>
             <Text style={tw`text-2xl font-black text-white`}>Checkout</Text>
-            <Text style={tw`text-blue-200 text-xs font-bold`}>Finalize your order</Text>
+            <Text style={tw`text-rose-100 text-xs font-bold`}>Finalize your order</Text>
           </View>
         </View>
       </View>
@@ -155,13 +151,13 @@ const CheckOutScreen = () => {
           <View style={tw`flex-row justify-between items-center mb-4`}>
             <Text style={tw`text-lg font-black text-gray-900`}>Delivery Address</Text>
             <TouchableOpacity onPress={() => navigation.navigate('Address')}>
-              <Text style={tw`text-blue-600 font-bold text-sm`}>+ Add New</Text>
+              <Text style={tw`text-rose-500 font-bold text-sm`}>+ Add New</Text>
             </TouchableOpacity>
           </View>
 
           {addressLoading ? (
             <View style={tw`items-center py-8`}>
-              <ActivityIndicator color="#3B82F6" size="large" />
+              <ActivityIndicator color="#7C3AED" size="large" />
               <Text style={tw`text-gray-500 mt-2 text-sm`}>Loading addresses...</Text>
             </View>
           ) : addresses.length === 0 ? (
@@ -180,15 +176,15 @@ const CheckOutScreen = () => {
                   onPress={() => setSelectedAddress(address)}
                   style={tw`mb-3 rounded-[24px] border-2 p-4 ${
                     selectedAddress?._id === address._id
-                      ? 'border-blue-600 bg-blue-50'
-                      : 'border-gray-100 bg-white'
+                      ? 'border-rose-500 bg-rose-50'
+                      : 'border-slate-100 bg-white'
                   }`}
                 >
                   <View style={tw`flex-row items-start`}>
                     <View
                       style={tw`w-5 h-5 rounded-full border-2 ${
                         selectedAddress?._id === address._id
-                          ? 'border-blue-600 bg-blue-600'
+                          ? 'border-rose-500 bg-rose-500'
                           : 'border-gray-300 bg-white'
                       } items-center justify-center mr-3 mt-0.5`}
                     >
@@ -200,18 +196,18 @@ const CheckOutScreen = () => {
                     <View style={tw`flex-1`}>
                       <View style={tw`flex-row items-center justify-between mb-1`}>
                         <View style={tw`flex-row items-center gap-2 flex-1`}>
-                          <Icon name="location" size={16} color="#3B82F6" />
+                          <Icon name="location" size={16} color="#7C3AED" />
                           <Text style={tw`text-gray-900 font-black text-sm`} numberOfLines={1}>{address.fullName}</Text>
                         </View>
                         <View style={tw`flex-row items-center gap-2`}>
                           <TouchableOpacity
                             onPress={() => navigation.navigate('Address')}
-                            style={tw`p-1.5 bg-blue-100 rounded-lg`}
+                            style={tw`p-1.5 bg-rose-100 rounded-lg`}
                           >
-                            <Icon name="create-outline" size={14} color="#3B82F6" />
+                            <Icon name="create-outline" size={14} color="#7C3AED" />
                           </TouchableOpacity>
-                          <View style={tw`bg-blue-100 px-2 py-0.5 rounded-md`}>
-                            <Text style={tw`text-blue-600 text-[9px] font-black uppercase`}>
+                          <View style={tw`bg-rose-100 px-2 py-0.5 rounded-md`}>
+                            <Text style={tw`text-rose-700 text-[9px] font-black uppercase`}>
                               {(address as any).type || 'Home'}
                             </Text>
                           </View>
@@ -292,24 +288,24 @@ const CheckOutScreen = () => {
                 key={method.id}
                 onPress={() => setPaymentMethod(method.id)}
                 style={tw`flex-1 p-4 rounded-2xl border-2 ${
-                  paymentMethod === method.id ? 'border-blue-600 bg-blue-50' : 'border-gray-100 bg-white'
+                  paymentMethod === method.id ? 'border-rose-500 bg-rose-50' : 'border-gray-100 bg-white'
                 } items-center`}
               >
-                <View style={tw`w-10 h-10 rounded-full items-center justify-center ${paymentMethod === method.id ? 'bg-blue-100' : 'bg-gray-50'}`}>
-                  <Icon name={method.icon as any} size={22} color={paymentMethod === method.id ? '#2563EB' : '#6B7280'} />
+                <View style={tw`w-10 h-10 rounded-full items-center justify-center ${paymentMethod === method.id ? 'bg-rose-100' : 'bg-gray-50'}`}>
+                  <Icon name={method.icon as any} size={22} color={paymentMethod === method.id ? '#7C3AED' : '#6B7280'} />
                 </View>
                 <Text style={tw`mt-2 text-xs font-black text-center ${
-                  paymentMethod === method.id ? 'text-blue-600' : 'text-gray-800'
+                  paymentMethod === method.id ? 'text-rose-500' : 'text-gray-800'
                 }`}>
                   {method.label}
                 </Text>
                 <Text style={tw`mt-0.5 text-[10px] font-medium text-center ${
-                  paymentMethod === method.id ? 'text-blue-400' : 'text-gray-400'
+                  paymentMethod === method.id ? 'text-rose-400' : 'text-gray-400'
                 }`}>
                   {method.desc}
                 </Text>
                 {paymentMethod === method.id && (
-                  <View style={tw`mt-2 bg-blue-600 rounded-full px-2 py-0.5`}>
+                  <View style={tw`mt-2 bg-rose-500 rounded-full px-2 py-0.5`}>
                     <Text style={tw`text-white text-[8px] font-black uppercase tracking-wider`}>Selected</Text>
                   </View>
                 )}
@@ -397,7 +393,7 @@ const CheckOutScreen = () => {
           <View style={tw`h-px bg-gray-200 my-3`} />
           <View style={tw`flex-row justify-between`}>
             <Text style={tw`text-gray-900 text-lg font-black`}>Total</Text>
-            <Text style={tw`text-blue-600 text-xl font-black`}>₹{finalTotal}</Text>
+            <Text style={tw`text-rose-500 text-xl font-black`}>₹{finalTotal}</Text>
           </View>
         </View>
       </ScrollView>
@@ -407,12 +403,12 @@ const CheckOutScreen = () => {
         <View style={tw`flex-row justify-between items-center mb-3 px-1`}>
           <View>
             <Text style={tw`text-gray-400 text-xs font-medium`}>Total Amount</Text>
-            <Text style={tw`text-blue-600 text-xl font-black`}>₹{finalTotal}</Text>
+            <Text style={tw`text-rose-500 text-xl font-black`}>₹{finalTotal}</Text>
           </View>
           <TouchableOpacity
             onPress={handlePlaceOrder}
             disabled={isPlacingOrder || !selectedAddress}
-            style={tw`${isPlacingOrder || !selectedAddress ? 'bg-gray-300' : 'bg-blue-600'} py-3.5 px-8 rounded-2xl items-center flex-row justify-center shadow-lg ${selectedAddress ? 'shadow-blue-600/30' : ''}`}
+            style={tw`${isPlacingOrder || !selectedAddress ? 'bg-gray-300' : 'bg-rose-500'} py-3.5 px-8 rounded-2xl items-center flex-row justify-center shadow-lg ${selectedAddress ? 'shadow-rose-500/30' : ''}`}
           >
             {isPlacingOrder ? (
               <ActivityIndicator color="white" />

@@ -98,14 +98,14 @@ const PincodeScreen = () => {
                 }}
               />
               <View style={tw`absolute right-5 top-4`}>
-                <Icon name="location" size={24} color="#3B82F6" />
+                <Icon name="location" size={24} color="#7C3AED" />
               </View>
             </View>
 
             <TouchableOpacity
               onPress={() => handleVerify()}
               disabled={loading || pincode.length !== 6}
-              style={tw`mt-6 ${loading || pincode.length !== 6 ? 'bg-gray-300' : 'bg-blue-600'} py-5 rounded-2xl shadow-lg items-center justify-center flex-row`}
+              style={tw`mt-6 ${loading || pincode.length !== 6 ? 'bg-gray-300' : 'bg-rose-500'} py-5 rounded-2xl shadow-lg shadow-rose-500/30 items-center justify-center flex-row`}
             >
               {loading ? (
                 <ActivityIndicator color="white" />
@@ -120,12 +120,12 @@ const PincodeScreen = () => {
 
           {/* Result Section */}
           {result && (
-            <View style={tw`bg-blue-50 p-8 rounded-[40px] border border-blue-100 shadow-sm items-center`}>
+            <View style={tw`bg-rose-50 p-8 rounded-[40px] border border-rose-100 shadow-sm items-center`}>
               <View style={tw`bg-white p-4 rounded-full mb-4 shadow-sm`}>
-                <Icon name="map-outline" size={40} color="#3B82F6" />
+                <Icon name="map-outline" size={40} color="#7C3AED" />
               </View>
 
-              <Text style={tw`text-blue-600 font-black text-xs uppercase tracking-widest mb-1`}>Location Found</Text>
+              <Text style={tw`text-rose-500 font-black text-xs uppercase tracking-widest mb-1`}>Location Found</Text>
               <Text style={tw`text-gray-900 text-2xl font-black text-center mb-1`}>{result.city}</Text>
               <Text style={tw`text-gray-500 font-bold text-base mb-6`}>{result.state}</Text>
 

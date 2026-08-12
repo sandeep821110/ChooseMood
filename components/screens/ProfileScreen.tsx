@@ -9,7 +9,7 @@ import { logoutUser } from '../../redux/authSlice'
 import Header from '../Header'
 
 const menuItems = [
-  { icon: 'cube-outline', label: 'My Orders', route: 'Orders', color: '#3B82F6' },
+  { icon: 'cube-outline', label: 'My Orders', route: 'Orders', color: '#7C3AED' },
   { icon: 'chatbubbles-outline', label: 'My Queries', route: 'Query', color: '#8B5CF6' },
   { icon: 'add-circle-outline', label: 'Create Query', route: 'Query', params: { openModal: true }, color: '#10B981' },
   { icon: 'shield-checkmark-outline', label: 'Security', route: 'Security', color: '#F59E0B' },
@@ -37,7 +37,7 @@ const ProfileScreen = () => {
       <SafeAreaView style={tw`flex-1 bg-white`}>
         <Header title="Profile" subtitle="Loading..." style={{ paddingTop: 40, paddingBottom: 28 }} />
         <View style={tw`flex-1 items-center justify-center`}>
-          <ActivityIndicator size="large" color="#3B82F6" />
+          <ActivityIndicator size="large" color="#7C3AED" />
         </View>
       </SafeAreaView>
     )
@@ -47,14 +47,14 @@ const ProfileScreen = () => {
     <SafeAreaView style={tw`flex-1 bg-[#F8FAFC]`}>
       <ScrollView contentContainerStyle={tw`pb-8`} showsVerticalScrollIndicator={false}>
         {/* Gradient Header */}
-        <View style={tw`bg-blue-600 pb-12 rounded-b-[32px] shadow-lg items-center pt-4`}>
+        <View style={tw`bg-rose-500 pb-12 rounded-b-[32px] shadow-lg items-center pt-4`}>
           <View style={tw`w-20 h-20 rounded-full bg-white/20 items-center justify-center mb-3 border-2 border-white/30`}>
             <Text style={tw`text-white text-3xl font-black`}>
               {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </Text>
           </View>
           <Text style={tw`text-xl font-black text-white`}>{user?.name || 'User Name'}</Text>
-          <Text style={tw`text-blue-200 text-sm font-medium mt-1`}>{user?.email || 'user@example.com'}</Text>
+          <Text style={tw`text-rose-100 text-sm font-medium mt-1`}>{user?.email || 'user@example.com'}</Text>
           <View style={tw`bg-white/20 px-4 py-1.5 rounded-full mt-3`}>
             <Text style={tw`text-white text-[10px] font-black uppercase tracking-wider`}>Verified Account</Text>
           </View>
@@ -67,7 +67,7 @@ const ProfileScreen = () => {
               key={idx}
               onPress={() => navigation.navigate(item.route, item.params || {})}
               activeOpacity={0.7}
-              style={tw`bg-white rounded-[24px] p-4 border border-gray-200/80 shadow-sm w-[48%] items-center`}
+              style={tw`bg-white rounded-[24px] p-4 border border-slate-100 shadow-sm w-[48%] items-center`}
             >
               <View style={[tw`w-12 h-12 rounded-full items-center justify-center mb-2`, { backgroundColor: `${item.color}15` }]}>
                 <Icon name={item.icon} size={22} color={item.color} />

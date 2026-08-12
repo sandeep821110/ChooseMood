@@ -98,8 +98,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ navigation }) => {
 
   return (
     <View style={tw`relative z-50`}>
-      <View style={tw`bg-gray-100 rounded-xl flex-row items-center px-4 py-3`}>
-        <Icon name="search-outline" size={18} color="#6B7280" />
+      <View style={tw`bg-white/95 rounded-xl flex-row items-center px-4 py-3 border border-white/60 shadow-sm shadow-pink-500/20`}>
+        <Icon name="search-outline" size={18} color="#7C3AED" />
         <TextInput
           ref={inputRef}
           placeholder="Search products..."
@@ -123,7 +123,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ navigation }) => {
       </View>
 
       {showDropdown && suggestions.length > 0 && (
-        <View style={tw`absolute top-full left-0 right-0 mt-1 bg-gray-900 rounded-lg shadow-2xl max-h-80 z-50`}>
+        <View style={tw`absolute top-full left-0 right-0 mt-1 bg-white rounded-2xl border border-slate-100 shadow-2xl max-h-80 z-50 overflow-hidden`}>
           <FlatList
             data={suggestions}
             keyExtractor={(item, index) => item.productId || item._id || index.toString()}
@@ -132,16 +132,16 @@ const SearchBar: React.FC<SearchBarProps> = ({ navigation }) => {
               return (
                 <TouchableOpacity
                   onPress={() => handleSuggestionPress(item)}
-                  style={tw`flex-row items-center px-4 py-3 border-b border-gray-700`}
+                  style={tw`flex-row items-center px-4 py-3 border-b border-slate-100`}
                 >
                   {img && (
-                    <Image source={{ uri: img }} style={tw`w-10 h-10 rounded bg-gray-800`} resizeMode="cover" />
+                    <Image source={{ uri: img }} style={tw`w-10 h-10 rounded-xl bg-rose-50`} resizeMode="cover" />
                   )}
                   <View style={tw`flex-1 ml-3`}>
-                    <Text style={tw`text-sm font-bold text-white`} numberOfLines={1}>{item.name}</Text>
-                    <Text style={tw`text-xs text-gray-400`}>{item.category}</Text>
+                    <Text style={tw`text-sm font-bold text-gray-900`} numberOfLines={1}>{item.name}</Text>
+                    <Text style={tw`text-xs text-gray-500`}>{item.category}</Text>
                   </View>
-                  <Text style={tw`text-sm font-black text-gray-100 ml-2`}>₹{getPrice(item)}</Text>
+                  <Text style={tw`text-sm font-extrabold text-rose-500 ml-2`}>₹{getPrice(item)}</Text>
                 </TouchableOpacity>
               );
             }}
@@ -149,9 +149,9 @@ const SearchBar: React.FC<SearchBarProps> = ({ navigation }) => {
           />
           <TouchableOpacity
             onPress={handleSubmit}
-            style={tw`px-4 py-3 border-t border-gray-700`}
+            style={tw`px-4 py-3 border-t border-slate-100 bg-rose-50`}
           >
-            <Text style={tw`text-center text-sm font-bold text-gray-100`}>
+            <Text style={tw`text-center text-sm font-bold text-rose-700`}>
               See all results for "{query}"
             </Text>
           </TouchableOpacity>

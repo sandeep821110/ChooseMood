@@ -27,7 +27,6 @@ interface AuthState {
   loading: boolean;
   sessions: Session[];
   sessionsLoading: boolean;
-  passwordChangeSuccess: boolean;
 }
 
 const initialState: AuthState = {
@@ -38,7 +37,6 @@ const initialState: AuthState = {
   loading: false,
   sessions: [],
   sessionsLoading: false,
-  passwordChangeSuccess: false,
 };
 
 export const restoreUser = createAsyncThunk(
@@ -102,18 +100,6 @@ export const refreshAccessToken = createAsyncThunk(
   }
 );
 
-export const changePasswordThunk = createAsyncThunk(
-  'auth/changePassword',
-  async ({ currentPassword, newPassword }: { currentPassword: string; newPassword: string }, { rejectWithValue }) => {
-    try {
-      const res = await api.post(`${API.AUTH}/change-password`, { currentPassword, newPassword });
-      return res.data;
-    } catch (err: any) {
-      return rejectWithValue(err.response?.data?.message || err.message || 'Failed to change password');
-    }
-  }
-);
-
 export const listSessionsThunk = createAsyncThunk(
   'auth/listSessions',
   async (_, { rejectWithValue }) => {
@@ -172,18 +158,6 @@ const authSlice = createSlice({
         if (action.payload.token) {
           state.token = action.payload.token;
         }
-      })
-      .addCase(changePasswordThunk.pending, (state) => {
-        state.loading = true;
-        state.passwordChangeSuccess = false;
-      })
-      .addCase(changePasswordThunk.fulfilled, (state) => {
-        state.loading = false;
-        state.passwordChangeSuccess = true;
-      })
-      .addCase(changePasswordThunk.rejected, (state) => {
-        state.loading = false;
-        state.passwordChangeSuccess = false;
       })
       .addCase(listSessionsThunk.pending, (state) => {
         state.sessionsLoading = true;

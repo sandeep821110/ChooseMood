@@ -73,7 +73,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation, onLogout }) => {
   if (loading) {
     return (
       <SafeAreaView style={tw`flex-1 bg-white`} edges={['top']}>
-        <ScrollView style={tw`flex-1 bg-gray-50`} showsVerticalScrollIndicator={false}>
+        <ScrollView style={tw`flex-1 bg-rose-50`} showsVerticalScrollIndicator={false}>
           <SkeletonHomeScreen />
         </ScrollView>
       </SafeAreaView>
@@ -84,12 +84,12 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation, onLogout }) => {
 
   return (
     <SafeAreaView style={tw`flex-1 bg-white`} edges={['top']}>
-      <ScrollView style={tw`flex-1 bg-gray-50`} showsVerticalScrollIndicator={false}>
+      <ScrollView style={tw`flex-1 bg-rose-50`} showsVerticalScrollIndicator={false}>
         {/* Header with Gradient Effect */}
-        <View style={tw`bg-blue-600 pb-8 rounded-b-[32px] shadow-lg`}>
+        <View style={tw`bg-rose-500 pb-8 rounded-b-[32px] shadow-lg`}>
           <View style={tw`px-5 pt-2 flex-row justify-between items-center`}>
             <View>
-              <Text style={tw`text-[11px] text-blue-200 font-bold uppercase tracking-widest`}>Welcome back</Text>
+              <Text style={tw`text-[11px] text-rose-100 font-bold uppercase tracking-widest`}>Welcome back</Text>
               <Text style={tw`text-2xl font-black text-white mt-0.5`}>
                 {isLoggedIn ? user.name : 'Guest User'}
               </Text>
@@ -122,8 +122,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation, onLogout }) => {
                   selectedCategory === cat.id ? 'bg-white' : 'bg-white/20'
                 }`}
               >
-                <Icon name={cat.icon} size={14} color={selectedCategory === cat.id ? '#2563EB' : 'white'} />
-                <Text style={tw`ml-1.5 text-[12px] font-bold ${selectedCategory === cat.id ? 'text-blue-600' : 'text-white'}`}>
+                <Icon name={cat.icon} size={14} color={selectedCategory === cat.id ? '#7C3AED' : 'white'} />
+                <Text style={tw`ml-1.5 text-[12px] font-bold ${selectedCategory === cat.id ? 'text-rose-500' : 'text-white'}`}>
                   {cat.name}
                 </Text>
               </TouchableOpacity>
@@ -138,13 +138,13 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation, onLogout }) => {
 
         {/* Login Prompt for Guests */}
         {!isLoggedIn ? (
-          <View style={tw`mx-5 mt-4 p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl items-center border border-blue-100`}>
-            <View style={tw`bg-blue-100 p-4 rounded-full mb-3`}>
-              <Icon name="person-circle-outline" size={48} color="#3B82F6" />
+          <View style={tw`mx-5 mt-4 p-6 bg-rose-50 rounded-3xl items-center border border-rose-100`}>
+            <View style={tw`bg-rose-100 p-4 rounded-full mb-3`}>
+              <Icon name="person-circle-outline" size={48} color="#7C3AED" />
             </View>
             <Text style={tw`text-lg font-black text-gray-900`}>Login Required</Text>
             <Text style={tw`text-gray-500 text-sm mt-1 text-center px-4`}>Sign in for personalized recommendations & faster checkout</Text>
-            <TouchableOpacity style={tw`mt-5 bg-blue-600 px-10 py-3.5 rounded-2xl shadow-md`} onPress={() => navigation.navigate('Login')}>
+            <TouchableOpacity style={tw`mt-5 bg-rose-500 px-10 py-3.5 rounded-2xl shadow-md shadow-rose-500/30`} onPress={() => navigation.navigate('Login')}>
               <Text style={tw`text-white font-black uppercase text-sm tracking-widest`}>Sign In Now</Text>
             </TouchableOpacity>
           </View>
@@ -159,9 +159,9 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation, onLogout }) => {
             </View>
             <TouchableOpacity
               onPress={() => navigation.navigate('Categories')}
-              style={tw`bg-blue-50 px-4 py-2 rounded-xl`}
+              style={tw`bg-rose-100 px-4 py-2 rounded-xl border border-rose-200`}
             >
-              <Text style={tw`text-blue-600 font-bold text-xs`}>See All</Text>
+              <Text style={tw`text-rose-500 font-bold text-xs`}>See All</Text>
             </TouchableOpacity>
           </View>
 
@@ -171,7 +171,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation, onLogout }) => {
             <View style={tw`bg-red-50 p-6 rounded-3xl items-center`}>
               <Icon name="cloud-offline-outline" size={40} color="#EF4444" />
               <Text style={tw`text-red-500 text-sm font-bold text-center mt-3 mb-4`}>{productsError}</Text>
-              <TouchableOpacity onPress={() => { setProductsLoading(true); fetchProducts() }} style={tw`bg-blue-600 px-8 py-3 rounded-xl`}>
+              <TouchableOpacity onPress={() => { setProductsLoading(true); fetchProducts() }} style={tw`bg-rose-500 px-8 py-3 rounded-xl`}>
                 <Text style={tw`text-white font-bold text-sm`}>Retry</Text>
               </TouchableOpacity>
             </View>

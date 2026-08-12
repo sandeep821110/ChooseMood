@@ -70,10 +70,10 @@ const WishlistScreen = () => {
         <TouchableOpacity
           activeOpacity={0.9}
           onPress={() => navigation.navigate('ProductDetails', { id: productId })}
-          style={tw`bg-white rounded-[32px] overflow-hidden shadow-md border border-gray-100 flex-row p-4`}
+          style={tw`bg-white rounded-[32px] overflow-hidden shadow-md border border-slate-100 flex-row p-4`}
         >
           {/* Product Image Section */}
-          <View style={tw`w-28 h-28 bg-gray-50 rounded-[24px] items-center justify-center overflow-hidden border border-gray-50 relative`}>
+          <View style={tw`w-28 h-28 bg-rose-50 rounded-[24px] items-center justify-center overflow-hidden border border-rose-100 relative`}>
             {imageUrl ? (
               <Image
                 source={{ uri: imageUrl }}
@@ -81,12 +81,12 @@ const WishlistScreen = () => {
                 resizeMode="contain"
               />
             ) : (
-              <Icon name="image-outline" size={32} color="#E5E7EB" />
+              <Icon name="image-outline" size={32} color="#C4B5FD" />
             )}
 
             {item.discount > 0 && (
-              <View style={tw`absolute top-2 left-2 bg-green-500 px-2 py-0.5 rounded-lg shadow-sm`}>
-                <Text style={tw`text-white text-[8px] font-black uppercase`}>{item.discount}% OFF</Text>
+              <View style={tw`absolute top-2 left-2 bg-rose-500 px-2 py-0.5 rounded-full shadow-sm`}>
+                <Text style={tw`text-white text-[8px] font-bold uppercase`}>{item.discount}% OFF</Text>
               </View>
             )}
           </View>
@@ -117,12 +117,12 @@ const WishlistScreen = () => {
                     <View style={tw`flex-row items-center mb-0.5`}>
                        <Text style={tw`text-gray-400 text-[10px] font-bold line-through mr-2`}>₹{productPrice}</Text>
                     </View>
-                    <Text style={tw`text-blue-600 font-black text-xl`}>₹{discountPrice}</Text>
+                    <Text style={tw`text-rose-500 font-extrabold text-xl`}>₹{discountPrice}</Text>
                   </>
                 ) : (
                   <>
                     <Text style={tw`text-gray-400 text-[10px] font-bold uppercase`}>Price</Text>
-                    <Text style={tw`text-blue-600 font-black text-xl`}>₹{productPrice}</Text>
+                    <Text style={tw`text-rose-500 font-extrabold text-xl`}>₹{productPrice}</Text>
                   </>
                 )}
               </View>
@@ -151,7 +151,7 @@ const WishlistScreen = () => {
   if (loading && !refreshing && wishlist.length === 0) {
     return (
       <View style={tw`flex-1 justify-center items-center bg-white`}>
-        <ActivityIndicator size="large" color="#3B82F6" />
+        <ActivityIndicator size="large" color="#7C3AED" />
       </View>
     )
   }
@@ -159,11 +159,11 @@ const WishlistScreen = () => {
   return (
     <SafeAreaView style={tw`flex-1 bg-white`} edges={['top']}>
       {/* Gradient Header */}
-      <View style={tw`bg-blue-600 pb-8 rounded-b-[32px] shadow-lg px-6 pt-4`}>
+      <View style={tw`bg-rose-500 pb-8 rounded-b-[32px] shadow-lg px-6 pt-4`}>
         <View style={tw`flex-row justify-between items-center`}>
           <View>
             <Text style={tw`text-2xl font-black text-white`}>Wishlist</Text>
-            <Text style={tw`text-blue-200 text-xs font-bold mt-0.5`}>Your favorite items</Text>
+            <Text style={tw`text-rose-100 text-xs font-bold mt-0.5`}>Your favorite items</Text>
           </View>
           <View style={tw`bg-white/20 px-3 py-1.5 rounded-2xl border border-white/20`}>
             <Text style={tw`text-white font-black text-xs uppercase tracking-widest`}>{wishlist.length} Items</Text>
@@ -176,8 +176,8 @@ const WishlistScreen = () => {
           contentContainerStyle={tw`flex-grow justify-center items-center p-6 bg-gray-50`}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         >
-          <View style={tw`bg-white p-10 rounded-[50px] mb-8 shadow-sm items-center justify-center`}>
-            <Icon name="heart-dislike-outline" size={100} color="#D1D5DB" />
+          <View style={tw`bg-rose-100 p-10 rounded-[50px] mb-8 shadow-sm items-center justify-center`}>
+            <Icon name="heart-dislike-outline" size={100} color="#7C3AED" />
           </View>
 
           <Text style={tw`text-3xl font-black text-gray-900 text-center`}>Empty Wishlist</Text>
@@ -186,7 +186,7 @@ const WishlistScreen = () => {
           </Text>
 
           <TouchableOpacity
-            style={tw`mt-12 bg-blue-600 px-12 py-5 rounded-[25px] shadow-lg`}
+            style={tw`mt-12 bg-rose-500 px-12 py-5 rounded-[25px] shadow-lg shadow-rose-500/30`}
             onPress={() => navigation.navigate('Home')}
           >
             <Text style={tw`text-white font-black text-lg uppercase tracking-widest`}>Shop Now</Text>
@@ -197,7 +197,7 @@ const WishlistScreen = () => {
           data={wishlist}
           renderItem={renderWishlistItem}
           keyExtractor={(item: any, index: number) => item._id || item.productId?._id || item.productId || `wishlist-${index}`}
-          contentContainerStyle={tw`py-6 bg-gray-50`}
+          contentContainerStyle={tw`py-6 bg-rose-50`}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
           showsVerticalScrollIndicator={false}
         />

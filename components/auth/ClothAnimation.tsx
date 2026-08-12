@@ -8,7 +8,7 @@ const { width, height } = Dimensions.get('window')
 const CLOTHES = [
   { icon: 'shirt', color: '#FFFFFF' },
   { icon: 'shirt', color: '#FCD34D' },
-  { icon: 'shirt', color: '#60A5FA' },
+  { icon: 'shirt', color: '#A78BFA' },
   { icon: 'shirt', color: '#F472B6' },
   { icon: 'shirt', color: '#A78BFA' },
   { icon: 'shirt', color: '#34D399' },

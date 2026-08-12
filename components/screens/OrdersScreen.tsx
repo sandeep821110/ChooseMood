@@ -3,6 +3,7 @@ import React, { useCallback, useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState, AppDispatch } from '../../redux/store'
 import { fetchOrders, cancelOrder, Order } from '../../redux/orderSlice'
+import { fetchMyReviews } from '../../redux/reviewSlice'
 import tw from 'twrnc'
 import Icon from 'react-native-vector-icons/Ionicons'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -23,10 +24,10 @@ const TRACKING_LABELS = {
 
 const getTrackingStatusColor = (status: string) => {
   const map = {
-    order_placed: 'text-blue-600 bg-blue-100',
-    order_confirmed: 'text-indigo-600 bg-indigo-100',
+    order_placed: 'text-rose-500 bg-rose-100',
+    order_confirmed: 'text-pink-600 bg-pink-100',
     processing: 'text-yellow-600 bg-yellow-100',
-    packed: 'text-purple-600 bg-purple-100',
+    packed: 'text-pink-600 bg-pink-100',
     shipped: 'text-orange-600 bg-orange-100',
     out_for_delivery: 'text-pink-600 bg-pink-100',
     delivered: 'text-emerald-600 bg-emerald-100',
@@ -49,6 +50,7 @@ const OrdersScreen = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigation = useNavigation<any>();
   const { orders, loading, error } = useSelector((state: RootState) => state.orders);
+  const myReviews = useSelector((state: RootState) => state.reviews.myReviews);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [trackingMap, setTrackingMap] = useState<Record<string, any>>({});
@@ -58,6 +60,7 @@ const OrdersScreen = () => {
   useFocusEffect(
     useCallback(() => {
       dispatch(fetchOrders());
+      dispatch(fetchMyReviews());
     }, [dispatch])
   );
 
@@ -85,8 +88,8 @@ const OrdersScreen = () => {
   const getStatusColor = (status: string) => {
     const s = status?.toLowerCase() || '';
     if (s.includes('deliver')) return 'text-emerald-600 bg-emerald-100';
-    if (s.includes('confirm')) return 'text-blue-600 bg-blue-100';
-    if (s.includes('shipp')) return 'text-indigo-600 bg-indigo-100';
+    if (s.includes('confirm')) return 'text-rose-500 bg-rose-100';
+    if (s.includes('shipp')) return 'text-pink-600 bg-pink-100';
     if (s.includes('pend')) return 'text-amber-600 bg-amber-100';
     if (s.includes('cancel')) return 'text-red-600 bg-red-100';
     return 'text-gray-600 bg-gray-100';
@@ -127,6 +130,20 @@ const OrdersScreen = () => {
     setModalVisible(true);
   };
 
+  const getExistingReview = (productId: string) =>
+    myReviews.find((r: any) => String(r.productId) === String(productId)) || null;
+
+  const openWriteReview = (product: any) => {
+    const existing = getExistingReview(product.productId);
+    navigation.navigate('WriteReview', {
+      productId: product.productId,
+      productName: product.name,
+      productImage: Array.isArray(product.image) ? product.image[0] : product.image,
+      orderId: null,
+      existingReview: existing || null,
+    });
+  };
+
   const buildInvoiceHTML = (order: Order): string => {
     const itemsHtml = order.items.map((item: any) => `
       <tr>
@@ -161,7 +178,7 @@ const OrdersScreen = () => {
           .total-row .value { color:#1F2937; font-size:14px; font-weight:700; }
           .grand-total { display:flex; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:2px solid #D1D5DB; }
           .grand-total .label { font-size:18px; font-weight:900; color:#111827; }
-          .grand-total .value { font-size:22px; font-weight:900; color:#2563EB; }
+          .grand-total .value { font-size:22px; font-weight:900; color:#7C3AED; }
           .footer { text-align:center; margin-top:40px; color:#9CA3AF; font-size:12px; }
         </style>
       </head>
@@ -232,17 +249,32 @@ const OrdersScreen = () => {
           </View>
         </View>
 
-        {item.items.slice(0, 2).map((prod, index) => (
-          <View key={index} style={tw`flex-row items-center mb-3`}>
-            <View style={tw`w-12 h-12 bg-gray-50 rounded-2xl items-center justify-center mr-4 border border-gray-100`}>
-              <Icon name="cube-outline" size={20} color="#3B82F6" />
+        {item.items.slice(0, 2).map((prod, index) => {
+          const alreadyReviewed = !!getExistingReview(prod.productId);
+          const isDelivered = String(item.status || '').toLowerCase().includes('deliver');
+          return (
+            <View key={index} style={tw`flex-row items-center mb-3`}>
+              <View style={tw`w-12 h-12 bg-gray-50 rounded-2xl items-center justify-center mr-4 border border-gray-100`}>
+                <Icon name="cube-outline" size={20} color="#7C3AED" />
+              </View>
+              <View style={tw`flex-1`}>
+                <Text style={tw`text-gray-900 font-black text-sm`} numberOfLines={1}>{prod.name}</Text>
+                <Text style={tw`text-gray-400 text-xs font-bold`}>Qty: {prod.quantity} • ₹{prod.price}</Text>
+                {isDelivered && (
+                  <TouchableOpacity
+                    onPress={() => openWriteReview(prod)}
+                    style={tw`mt-1 self-start flex-row items-center`}
+                  >
+                    <Icon name={alreadyReviewed ? 'create-outline' : 'star-outline'} size={13} color="#7C3AED" />
+                    <Text style={tw`text-rose-500 text-[11px] font-black ml-1`}>
+                      {alreadyReviewed ? 'Edit Review' : 'Rate & Review'}
+                    </Text>
+                  </TouchableOpacity>
+                )}
+              </View>
             </View>
-            <View style={tw`flex-1`}>
-              <Text style={tw`text-gray-900 font-black text-sm`} numberOfLines={1}>{prod.name}</Text>
-              <Text style={tw`text-gray-400 text-xs font-bold`}>Qty: {prod.quantity} • ₹{prod.price}</Text>
-            </View>
-          </View>
-        ))}
+          );
+        })}
 
         {item.items.length > 2 && (
           <Text style={tw`text-gray-400 text-[10px] font-bold mb-3`}>+ {item.items.length - 2} more items</Text>
@@ -310,12 +342,12 @@ const OrdersScreen = () => {
         showBack
         onBack={() => { if (navigation.canGoBack()) { navigation.goBack(); } else { navigation.navigate('Main'); } }}
         style={{ paddingTop: 40, paddingBottom: 28 }}
-        rightElement={loading ? <ActivityIndicator size="small" color="#3B82F6" /> : undefined}
+        rightElement={loading ? <ActivityIndicator size="small" color="#7C3AED" /> : undefined}
       />
 
       {loading && orders.length === 0 ? (
         <View style={tw`flex-1 justify-center items-center`}>
-          <ActivityIndicator size="large" color="#3B82F6" />
+          <ActivityIndicator size="large" color="#7C3AED" />
         </View>
       ) : error ? (
         <View style={tw`flex-1 justify-center items-center px-6`}>
@@ -323,7 +355,7 @@ const OrdersScreen = () => {
             <Icon name="cloud-offline-outline" size={32} color="#EF4444" />
           </View>
           <Text style={tw`text-red-500 text-sm font-bold text-center mb-4`}>{error}</Text>
-          <TouchableOpacity onPress={() => dispatch(fetchOrders())} style={tw`bg-blue-600 px-8 py-3 rounded-xl`}>
+          <TouchableOpacity onPress={() => dispatch(fetchOrders())} style={tw`bg-rose-500 px-8 py-3 rounded-xl shadow-md shadow-rose-500/30`}>
             <Text style={tw`text-white font-bold text-sm`}>Retry</Text>
           </TouchableOpacity>
         </View>
@@ -386,7 +418,7 @@ const OrdersScreen = () => {
                       return (
                         <View key={step} style={tw`flex-row items-center ${idx < STATUS_STEPS.length - 1 ? 'mb-4' : ''}`}>
                           <View style={tw`items-center mr-3`}>
-                            <View style={tw`w-8 h-8 rounded-full items-center justify-center ${isCompleted ? 'bg-blue-600' : 'bg-gray-200'}`}>
+                            <View style={tw`w-8 h-8 rounded-full items-center justify-center ${isCompleted ? 'bg-rose-500' : 'bg-gray-200'}`}>
                               {isCompleted ? (
                                 <Icon name="checkmark" size={16} color="white" />
                               ) : (
@@ -394,13 +426,13 @@ const OrdersScreen = () => {
                               )}
                             </View>
                             {idx < STATUS_STEPS.length - 1 && (
-                              <View style={tw`w-0.5 h-6 ${isCompleted && idx < STATUS_STEPS.length - 1 ? 'bg-blue-600' : 'bg-gray-200'}`} />
+                              <View style={tw`w-0.5 h-6 ${isCompleted && idx < STATUS_STEPS.length - 1 ? 'bg-rose-500' : 'bg-gray-200'}`} />
                             )}
                           </View>
                           <View>
-                            <Text style={tw`font-black text-sm ${isCurrent ? 'text-blue-600' : isCompleted ? 'text-gray-900' : 'text-gray-400'}`}>{step}</Text>
+                            <Text style={tw`font-black text-sm ${isCurrent ? 'text-rose-500' : isCompleted ? 'text-gray-900' : 'text-gray-400'}`}>{step}</Text>
                             {isCurrent && (
-                              <Text style={tw`text-blue-500 text-[10px] font-bold`}>Current</Text>
+                              <Text style={tw`text-rose-500 text-[10px] font-bold`}>Current</Text>
                             )}
                           </View>
                         </View>
@@ -443,15 +475,30 @@ const OrdersScreen = () => {
                 <View style={tw`mb-5`}>
                   <Text style={tw`text-gray-400 font-black text-[10px] uppercase tracking-wider mb-3`}>Items ({selectedOrder.items.length})</Text>
                   <View style={tw`bg-gray-50 rounded-[24px] p-5`}>
-                    {selectedOrder.items.map((prod, idx) => (
-                      <View key={idx} style={tw`flex-row justify-between items-center mb-4 last:mb-0`}>
-                        <View style={tw`flex-1 mr-4`}>
-                          <Text style={tw`text-gray-900 font-black text-sm`}>{prod.name}</Text>
-                          <Text style={tw`text-gray-400 text-xs font-bold`}>Qty: {prod.quantity} × ₹{prod.price}</Text>
+                    {selectedOrder.items.map((prod, idx) => {
+                      const alreadyReviewed = !!getExistingReview(prod.productId);
+                      const isDelivered = String(selectedOrder.status || '').toLowerCase().includes('deliver');
+                      return (
+                        <View key={idx} style={tw`flex-row justify-between items-center mb-4 last:mb-0`}>
+                          <View style={tw`flex-1 mr-4`}>
+                            <Text style={tw`text-gray-900 font-black text-sm`}>{prod.name}</Text>
+                            <Text style={tw`text-gray-400 text-xs font-bold`}>Qty: {prod.quantity} × ₹{prod.price}</Text>
+                            {isDelivered && (
+                              <TouchableOpacity
+                                onPress={() => { setModalVisible(false); openWriteReview(prod); }}
+                                style={tw`mt-1 self-start flex-row items-center`}
+                              >
+                                <Icon name={alreadyReviewed ? 'create-outline' : 'star-outline'} size={12} color="#7C3AED" />
+                                <Text style={tw`text-rose-500 text-[10px] font-black ml-1`}>
+                                  {alreadyReviewed ? 'Edit Review' : 'Rate & Review'}
+                                </Text>
+                              </TouchableOpacity>
+                            )}
+                          </View>
+                          <Text style={tw`text-gray-900 font-black`}>₹{prod.quantity * prod.price}</Text>
                         </View>
-                        <Text style={tw`text-gray-900 font-black`}>₹{prod.quantity * prod.price}</Text>
-                      </View>
-                    ))}
+                      );
+                    })}
 
                     <View style={tw`border-t border-gray-100 pt-3 mt-2`}>
                       <View style={tw`flex-row justify-between items-center mb-2`}>
@@ -477,7 +524,7 @@ const OrdersScreen = () => {
 
                       <View style={tw`border-t border-gray-200 pt-3 mt-1 flex-row justify-between items-center`}>
                         <Text style={tw`text-gray-900 font-black text-base`}>Total Amount</Text>
-                        <Text style={tw`text-blue-600 font-black text-xl`}>₹{selectedOrder.totalAmount}</Text>
+                        <Text style={tw`text-rose-500 font-black text-xl`}>₹{selectedOrder.totalAmount}</Text>
                       </View>
                     </View>
                   </View>
@@ -488,8 +535,8 @@ const OrdersScreen = () => {
                   <Text style={tw`text-gray-400 font-black text-[10px] uppercase tracking-wider mb-3`}>Shipping Address</Text>
                   <View style={tw`bg-gray-50 rounded-[24px] p-5 border border-gray-100`}>
                     <View style={tw`flex-row items-center mb-3`}>
-                      <View style={tw`w-9 h-9 bg-blue-100 rounded-full items-center justify-center mr-3`}>
-                        <Icon name="person-outline" size={16} color="#3B82F6" />
+                      <View style={tw`w-9 h-9 bg-rose-100 rounded-full items-center justify-center mr-3`}>
+                        <Icon name="person-outline" size={16} color="#7C3AED" />
                       </View>
                       <Text style={tw`text-gray-900 font-black text-base flex-1`}>{selectedOrder.shippingAddress?.fullName}</Text>
                     </View>
@@ -704,7 +751,7 @@ const OrdersScreen = () => {
                     <Text style={tw`text-gray-600 text-xs`}>
                       {[selectedTracking.shippingAddressSnapshot.city, selectedTracking.shippingAddressSnapshot.state, selectedTracking.shippingAddressSnapshot.postalCode].filter(Boolean).join(', ')}
                     </Text>
-                    <Text style={tw`text-blue-600 font-bold text-xs mt-1`}>{selectedTracking.shippingAddressSnapshot.phoneNumber}</Text>
+                    <Text style={tw`text-rose-500 font-bold text-xs mt-1`}>{selectedTracking.shippingAddressSnapshot.phoneNumber}</Text>
                   </View>
                 )}
 

@@ -7,7 +7,7 @@ import { formatPrice } from '../utils/price'
 
 const { width, height } = Dimensions.get('window')
 
-const CONFETTI_COLORS = ['#2563EB', '#FBBF24', '#EF4444', '#10B981', '#8B5CF6', '#F472B6', '#FB923C', '#06B6D4']
+const CONFETTI_COLORS = ['#7C3AED', '#FBBF24', '#EF4444', '#10B981', '#8B5CF6', '#F472B6', '#FB923C', '#06B6D4']
 const CONFETTI_COUNT = 20
 
 const OrderSuccessScreen = () => {
@@ -298,7 +298,7 @@ const OrderSuccessScreen = () => {
 
             <View style={tw`flex-row justify-between items-center`}>
               <Text style={tw`text-gray-900 text-lg font-black`}>Total</Text>
-              <Text style={tw`text-blue-600 text-2xl font-black`}>₹{formatPrice(order?.totalAmount || 0)}</Text>
+              <Text style={tw`text-rose-500 text-2xl font-black`}>₹{formatPrice(order?.totalAmount || 0)}</Text>
             </View>
           </View>
 

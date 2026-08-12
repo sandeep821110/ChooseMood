@@ -9,6 +9,7 @@ import { AppDispatch, RootState } from '../../redux/store'
 import { addToCart } from '../../redux/cartSlice'
 import { toggleWishlist as toggleWishlistAction } from '../../redux/wishlistSlice'
 import SimilarProduct from './SimilarProduct'
+import ReviewsSection from './ReviewsSection'
 import { API, formatImageUrl } from '../utils/config'
 import { formatPrice } from '../utils/price'
 
@@ -22,6 +23,7 @@ const ProductDetails = () => {
 
   const wishlistItems = useSelector((state: RootState) => state.wishlist.items);
   const cartLoading = useSelector((state: RootState) => state.cart.loading);
+  const isLoggedIn = useSelector((state: RootState) => state.auth.isAuthenticated);
 
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -134,7 +136,7 @@ const ProductDetails = () => {
   if (loading) {
     return (
       <View style={tw`flex-1 justify-center items-center bg-white`}>
-        <ActivityIndicator size="large" color="#3B82F6" />
+        <ActivityIndicator size="large" color="#7C3AED" />
       </View>
     );
   }
@@ -143,7 +145,7 @@ const ProductDetails = () => {
     return (
       <View style={tw`flex-1 justify-center items-center bg-white p-6`}>
         <Text style={tw`text-red-500 text-lg font-bold text-center mb-4`}>{error}</Text>
-        <TouchableOpacity onPress={() => { setLoading(true); fetchProductDetails() }} style={tw`bg-blue-600 px-6 py-3 rounded-xl mb-3`}>
+        <TouchableOpacity onPress={() => { setLoading(true); fetchProductDetails() }} style={tw`bg-rose-500 px-6 py-3 rounded-xl mb-3`}>
           <Text style={tw`text-white font-bold`}>Retry</Text>
         </TouchableOpacity>
         <TouchableOpacity onPress={() => navigation.goBack()} style={tw`px-6 py-2`}>
@@ -159,7 +161,7 @@ const ProductDetails = () => {
         <Text style={tw`text-gray-500 text-lg text-center`}>Product not found.</Text>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
-          style={tw`mt-4 bg-blue-600 px-6 py-2 rounded-xl`}
+          style={tw`mt-4 bg-rose-500 px-6 py-2 rounded-xl`}
         >
           <Text style={tw`text-white font-bold`}>Go Back</Text>
         </TouchableOpacity>
@@ -244,7 +246,7 @@ const ProductDetails = () => {
                 <View
                   key={index}
                   style={tw`h-1.5 rounded-full mx-1 ${
-                    activeImageIndex === index ? 'w-6 bg-blue-600' : 'w-2 bg-gray-300'
+                    activeImageIndex === index ? 'w-6 bg-rose-500' : 'w-2 bg-rose-200'
                   }`}
                 />
               ))}
@@ -262,7 +264,7 @@ const ProductDetails = () => {
               </Text>
             </View>
             <View style={tw`items-end`}>
-              <Text style={tw`text-3xl font-black text-blue-600`}>₹{formatPrice(product.discountPrice || product.price)}</Text>
+              <Text style={tw`text-3xl font-extrabold text-rose-500`}>₹{formatPrice(product.discountPrice || product.price)}</Text>
               {product.discountPrice && product.discountPrice < product.price && (
                 <Text style={tw`text-gray-400 text-lg font-semibold line-through mt-1`}>₹{formatPrice(product.price)}</Text>
               )}
@@ -286,15 +288,15 @@ const ProductDetails = () => {
                     disabled={outOfStock}
                     onPress={() => setSelectedSize(size)}
                     style={tw`w-16 rounded-2xl items-center justify-center py-2 border-2 ${
-                      outOfStock ? 'border-gray-100 bg-gray-50 opacity-50' :
-                      selectedSize === size ? 'bg-blue-600 border-blue-600' : 'bg-white border-gray-100'
+                      outOfStock ? 'border-slate-100 bg-slate-50 opacity-50' :
+                      selectedSize === size ? 'bg-rose-500 border-rose-500' : 'bg-white border-slate-200'
                     }`}
                   >
                     <Text style={tw`text-lg font-black ${outOfStock ? 'text-gray-300' : selectedSize === size ? 'text-white' : 'text-gray-900'}`}>
                       {size}
                     </Text>
                     {qty !== null && (
-                      <Text style={tw`text-[9px] font-bold mt-0.5 ${outOfStock ? 'text-red-300' : selectedSize === size ? 'text-blue-200' : 'text-gray-400'}`}>
+                      <Text style={tw`text-[9px] font-bold mt-0.5 ${outOfStock ? 'text-red-300' : selectedSize === size ? 'text-rose-100' : 'text-gray-400'}`}>
                         {outOfStock ? 'Out of Stock' : `${qty}`}
                       </Text>
                     )}
@@ -305,10 +307,10 @@ const ProductDetails = () => {
           </View>
 
           {/* Pincode Check Widget */}
-          <View style={tw`mt-8 bg-gray-50 p-5 rounded-[30px] border border-gray-100`}>
+          <View style={tw`mt-8 bg-rose-50 p-5 rounded-[30px] border border-rose-100`}>
             <View style={tw`flex-row justify-between items-center mb-4`}>
               <View style={tw`flex-row items-center`}>
-                <Icon name="location-outline" size={20} color="#1F2937" />
+                <Icon name="location-outline" size={20} color="#7C3AED" />
                 <Text style={tw`ml-2 text-base font-black text-gray-900`}>Delivery Options</Text>
               </View>
               {pincodeStatus === 'available' && (
@@ -322,7 +324,7 @@ const ProductDetails = () => {
             <View style={tw`flex-row gap-2`}>
               <View style={tw`flex-1 relative`}>
                 <TextInput
-                  style={tw`bg-white border-2 ${pincodeStatus === 'unavailable' ? 'border-red-100' : 'border-gray-100'} rounded-2xl px-4 py-3.5 text-sm font-bold text-gray-900`}
+                  style={tw`bg-white border-2 ${pincodeStatus === 'unavailable' ? 'border-red-200' : 'border-slate-200'} rounded-2xl px-4 py-3.5 text-sm font-bold text-gray-900`}
                   placeholder="Enter Pincode"
                   keyboardType="number-pad"
                   maxLength={6}
@@ -350,8 +352,8 @@ const ProductDetails = () => {
             </View>
 
             {pincodeStatus === 'available' && deliveryData && (
-              <View style={tw`mt-4 flex-row items-center bg-white p-3 rounded-2xl border border-blue-50`}>
-                <Icon name="airplane-outline" size={18} color="#3B82F6" />
+              <View style={tw`mt-4 flex-row items-center bg-white p-3 rounded-2xl border border-rose-100`}>
+                <Icon name="airplane-outline" size={18} color="#7C3AED" />
                 <View style={tw`ml-3`}>
                   <Text style={tw`text-gray-900 text-xs font-black`}>Delivery to {deliveryData.city}, {deliveryData.state}</Text>
                   <Text style={tw`text-gray-400 text-[10px] font-bold mt-0.5`}>Estimated Delivery: 2-4 Business Days</Text>
@@ -396,12 +398,25 @@ const ProductDetails = () => {
 
           {/* Features */}
           <View style={tw`mt-10`}>
-             <View style={tw`bg-gray-50 p-4 rounded-3xl w-[31%] items-center`}>
-               <Icon name="return-down-back-outline" size={28} color="#3B82F6" />
+             <View style={tw`bg-rose-50 p-4 rounded-3xl w-[31%] items-center border border-rose-100`}>
+               <Icon name="return-down-back-outline" size={28} color="#7C3AED" />
                <Text style={tw`text-gray-900 font-bold mt-2 text-[10px] text-center`}>2 Days Return & Replacement</Text>
              </View>
           </View>
         </View>
+
+        {/* Reviews Section */}
+        <ReviewsSection
+          productId={id}
+          isLoggedIn={isLoggedIn}
+          onWriteReview={() =>
+            navigation.navigate('WriteReview', {
+              productId: id,
+              productName: product.name,
+              productImage: images[0],
+            })
+          }
+        />
 
         {/* Similar Products Section */}
         <View style={tw`mt-6 px-6`}>
@@ -418,10 +433,9 @@ const ProductDetails = () => {
         <View style={tw`flex-row items-center gap-3`}>
           <TouchableOpacity
             disabled={!canPurchase}
-            style={tw`flex-1 ${canPurchase ? 'bg-gray-900' : 'bg-gray-200'} py-4 rounded-2xl items-center flex-row justify-center gap-2`}
+            style={tw`flex-1 ${canPurchase ? 'bg-rose-500' : 'bg-gray-200'} py-4 rounded-2xl items-center flex-row justify-center gap-2`}
             onPress={handleAddToCart}
-          >
-            {cartLoading ? (
+          >            {cartLoading ? (
               <ActivityIndicator size="small" color="white" />
             ) : (
               <>
@@ -433,7 +447,7 @@ const ProductDetails = () => {
 
           <TouchableOpacity
             disabled={!canPurchase}
-            style={tw`flex-1 ${canPurchase ? 'bg-blue-600' : 'bg-gray-200'} py-4 rounded-2xl items-center flex-row justify-center gap-2`}
+            style={tw`flex-1 ${canPurchase ? 'bg-gray-900' : 'bg-gray-200'} py-4 rounded-2xl items-center flex-row justify-center gap-2`}
             onPress={async () => {
               await handleAddToCart();
               navigation.navigate('Main', { screen: 'Cart' });

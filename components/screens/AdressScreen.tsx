@@ -167,17 +167,17 @@ const AdressScreen = () => {
   };
 
   const renderAddressItem = ({ item }: { item: Address }) => (
-    <View style={tw`bg-white p-6 rounded-[35px] mb-5 shadow-sm border ${item.isDefault ? 'border-blue-500' : 'border-gray-100'}`}>
+    <View style={tw`bg-white p-6 rounded-[35px] mb-5 shadow-sm border ${item.isDefault ? 'border-rose-500' : 'border-gray-100'}`}>
       <View style={tw`flex-row justify-between items-start mb-3`}>
         <View style={tw`flex-row items-center flex-1`}>
-            <View style={tw`${item.isDefault ? 'bg-blue-600' : 'bg-gray-100'} p-2.5 rounded-xl mr-3 shadow-sm`}>
+            <View style={tw`${item.isDefault ? 'bg-rose-500' : 'bg-gray-100'} p-2.5 rounded-xl mr-3 shadow-sm`}>
                 <Icon name="location" size={20} color={item.isDefault ? 'white' : '#4B5563'} />
             </View>
             <View style={tw`flex-1`}>
               <Text style={tw`text-lg font-black text-gray-900`} numberOfLines={1}>{item.fullName}</Text>
               {item.isDefault && (
-                <View style={tw`bg-blue-100 self-start px-2 py-0.5 rounded-md mt-0.5`}>
-                  <Text style={tw`text-blue-700 text-[9px] font-black uppercase tracking-tighter`}>Default Shipping</Text>
+                <View style={tw`bg-rose-100 self-start px-2 py-0.5 rounded-md mt-0.5`}>
+                  <Text style={tw`text-rose-700 text-[9px] font-black uppercase tracking-tighter`}>Default Shipping</Text>
                 </View>
               )}
             </View>
@@ -186,9 +186,9 @@ const AdressScreen = () => {
         <View style={tw`flex-row gap-2`}>
             <TouchableOpacity
               onPress={() => openEditModal(item)}
-              style={tw`bg-blue-50 p-2.5 rounded-xl border border-blue-100`}
+              style={tw`bg-rose-50 p-2.5 rounded-xl border border-rose-100`}
             >
-                <Icon name="create-outline" size={18} color="#3B82F6" />
+                <Icon name="create-outline" size={18} color="#7C3AED" />
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => handleDelete(item._id)}
@@ -215,8 +215,8 @@ const AdressScreen = () => {
               onPress={() => dispatch(setDefaultAddress(item._id))}
               style={tw`flex-row items-center`}
             >
-              <Icon name="checkmark-circle-outline" size={14} color="#3B82F6" />
-              <Text style={tw`text-blue-600 font-black text-[11px] ml-1`}>Set Default</Text>
+              <Icon name="checkmark-circle-outline" size={14} color="#7C3AED" />
+              <Text style={tw`text-rose-500 font-black text-[11px] ml-1`}>Set Default</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -241,7 +241,7 @@ const AdressScreen = () => {
 
       {loading && addresses.length === 0 ? (
         <View style={tw`flex-1 justify-center items-center`}>
-          <ActivityIndicator size="large" color="#3B82F6" />
+          <ActivityIndicator size="large" color="#7C3AED" />
         </View>
       ) : addresses.length === 0 ? (
         <View style={tw`flex-1 justify-center items-center p-10`}>
@@ -294,7 +294,7 @@ const AdressScreen = () => {
                                         else setPincodeError(null);
                                     }}
                                 />
-                                {isVerifyingPincode && <ActivityIndicator style={tw`absolute right-3 top-4`} color="#3B82F6" />}
+                                {isVerifyingPincode && <ActivityIndicator style={tw`absolute right-3 top-4`} color="#7C3AED" />}
                                 {pincodeError && <Text style={tw`text-red-500 text-[10px] font-black mt-1 ml-1 uppercase`}>{pincodeError}</Text>}
                             </View>
                             <TextInput
@@ -341,8 +341,8 @@ const AdressScreen = () => {
 
                         <View style={tw`flex-row items-center justify-between bg-gray-50 p-5 rounded-2xl mt-2`}>
                             <View style={tw`flex-row items-center`}>
-                                <View style={tw`bg-blue-100 p-2 rounded-xl mr-3`}>
-                                    <Icon name="star" size={18} color="#3B82F6" />
+                                <View style={tw`bg-rose-100 p-2 rounded-xl mr-3`}>
+                                    <Icon name="star" size={18} color="#7C3AED" />
                                 </View>
                                 <View>
                                     <Text style={tw`font-black text-gray-900 text-sm`}>Set as Default</Text>
@@ -352,8 +352,8 @@ const AdressScreen = () => {
                             <Switch
                                 value={newAddress.isDefault}
                                 onValueChange={(value) => setNewAddress({...newAddress, isDefault: value})}
-                                trackColor={{ false: "#E5E7EB", true: "#BFDBFE" }}
-                                thumbColor={newAddress.isDefault ? "#3B82F6" : "#F3F4F6"}
+                                trackColor={{ false: "#E5E7EB", true: "#C4B5FD" }}
+                                thumbColor={newAddress.isDefault ? "#7C3AED" : "#F3F4F6"}
                                 ios_backgroundColor="#E5E7EB"
                             />
                         </View>
@@ -362,7 +362,7 @@ const AdressScreen = () => {
                     <TouchableOpacity
                         onPress={handleSaveAddress}
                         disabled={isVerifyingPincode || !!pincodeError}
-                        style={tw`${isVerifyingPincode || !!pincodeError ? 'bg-gray-300' : 'bg-blue-600'} p-5 rounded-3xl mt-8 items-center shadow-lg`}
+                        style={tw`${isVerifyingPincode || !!pincodeError ? 'bg-gray-300' : 'bg-rose-500'} p-5 rounded-3xl mt-8 items-center shadow-lg shadow-rose-500/30`}
                     >
                         <Text style={tw`text-white font-black text-lg uppercase tracking-widest`}>
                             {editingAddressId ? 'Update Address' : 'Save Address'}

@@ -131,14 +131,14 @@ const Query = () => {
     switch (status?.toLowerCase()) {
       case 'resolved': return 'bg-green-100 text-green-700';
       case 'pending': return 'bg-yellow-100 text-yellow-700';
-      default: return 'bg-blue-100 text-blue-700';
+      default: return 'bg-rose-100 text-rose-700';
     }
   };
 
   if (loading && !refreshing) {
     return (
       <View style={tw`flex-1 justify-center items-center bg-white`}>
-        <ActivityIndicator size="large" color="#3B82F6" />
+        <ActivityIndicator size="large" color="#7C3AED" />
         <Text style={tw`mt-4 text-gray-500 font-medium`}>Loading your queries...</Text>
       </View>
     );
@@ -151,7 +151,7 @@ const Query = () => {
         <Text style={tw`text-2xl font-black text-gray-900`}>My Queries</Text>
         <TouchableOpacity
           onPress={() => setShowModal(true)}
-          style={tw`bg-blue-600 p-2 rounded-xl shadow-md`}
+          style={tw`bg-rose-500 p-2 rounded-xl shadow-md shadow-rose-500/30`}
         >
           <Icon name="add" size={24} color="white" />
         </TouchableOpacity>
@@ -162,7 +162,7 @@ const Query = () => {
         keyExtractor={(item: any, index: number) => item._id || item.id || `query-${index}`}
         contentContainerStyle={tw`p-4 pb-10`}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#3B82F6']} />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#7C3AED']} />
         }
         renderItem={({ item }) => (
           <TouchableOpacity style={tw`bg-white p-5 rounded-3xl mb-4 shadow-sm border border-gray-100`}>
@@ -213,8 +213,8 @@ const Query = () => {
                 }}
                 style={tw`flex-row items-center`}
               >
-                <Text style={tw`text-blue-600 text-xs font-bold mr-1`}>View Details</Text>
-                <Icon name="chevron-forward" size={14} color="#2563EB" />
+                <Text style={tw`text-rose-500 text-xs font-bold mr-1`}>View Details</Text>
+                <Icon name="chevron-forward" size={14} color="#7C3AED" />
               </TouchableOpacity>
             </View>
           </TouchableOpacity>
@@ -230,7 +230,7 @@ const Query = () => {
             </Text>
             <TouchableOpacity
               onPress={() => setShowModal(true)}
-              style={tw`mt-8 bg-blue-600 px-8 py-3 rounded-2xl shadow-md`}
+              style={tw`mt-8 bg-rose-500 px-8 py-3 rounded-2xl shadow-md shadow-rose-500/30`}
             >
               <Text style={tw`text-white font-bold`}>Submit New Query</Text>
             </TouchableOpacity>
@@ -297,7 +297,7 @@ const Query = () => {
               <TouchableOpacity
                 onPress={createQuery}
                 disabled={submitLoading}
-                style={tw`${submitLoading ? 'bg-blue-300' : 'bg-blue-600'} p-5 rounded-2xl shadow-lg items-center`}
+                style={tw`${submitLoading ? 'bg-rose-300' : 'bg-rose-500'} p-5 rounded-2xl shadow-lg shadow-rose-500/30 items-center`}
               >
                 {submitLoading ? (
                   <ActivityIndicator color="white" />

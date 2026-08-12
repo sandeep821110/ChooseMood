@@ -40,8 +40,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   );
 
   const cardShadowStyle = useMemo(() => Platform.OS === 'android'
-    ? { elevation: 3 }
-    : { shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 8 },
+    ? { elevation: 4 }
+    : { shadowColor: '#7C3AED', shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.12, shadowRadius: 10 },
   []);
 
   const formatUrl = (url: any) => formatImageUrl(url);
@@ -92,22 +92,22 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
       style={[
-        tw`bg-white rounded-2xl overflow-hidden`,
+        tw`bg-white rounded-2xl overflow-hidden border border-slate-100`,
         cardShadowStyle,
       ]}
     >
-      <View style={tw`relative bg-gray-50 overflow-hidden h-44`}>
+      <View style={tw`relative bg-rose-50 overflow-hidden h-44`}>
         {imageUrl ? (
           <Image source={{ uri: imageUrl }} style={tw`w-full h-full`} resizeMode="cover" />
         ) : (
-          <View style={tw`w-full h-full items-center justify-center bg-gray-100`}>
-            <Icon name="image-outline" size={44} color="#D1D5DB" />
+          <View style={tw`w-full h-full items-center justify-center bg-rose-100`}>
+            <Icon name="image-outline" size={44} color="#C4B5FD" />
           </View>
         )}
 
         {discountPercent > 0 && (
-          <View style={tw`absolute top-2.5 left-2.5 bg-red-500 px-2 py-0.5 rounded-lg`}>
-            <Text style={tw`text-white text-[10px] font-black`}>{discountPercent}% OFF</Text>
+          <View style={tw`absolute top-2.5 left-2.5 bg-rose-500 px-2 py-0.5 rounded-full shadow-sm`}>
+            <Text style={tw`text-white text-[10px] font-bold`}>{discountPercent}% OFF</Text>
           </View>
         )}
 
@@ -145,7 +145,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         )}
 
         <View style={tw`flex-row items-baseline gap-1.5 mb-3`}>
-          <Text style={tw`text-gray-900 text-base font-black`}>₹{formatPrice(product.discountPrice || product.price)}</Text>
+          <Text style={tw`text-rose-500 text-base font-extrabold`}>₹{formatPrice(product.discountPrice || product.price)}</Text>
           {product.discountPrice && product.discountPrice < product.price && (
             <Text style={tw`text-gray-400 text-xs font-semibold line-through`}>₹{formatPrice(product.price)}</Text>
           )}
@@ -154,7 +154,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <TouchableOpacity
           onPress={handlePress}
           disabled={!inStock}
-          style={tw`${inStock ? 'bg-blue-600' : 'bg-gray-300'} py-2.5 rounded-xl items-center justify-center`}
+          style={tw`${inStock ? 'bg-rose-500' : 'bg-gray-300'} py-2.5 rounded-xl items-center justify-center`}
         >
           <View style={tw`flex-row items-center gap-1.5`}>
             <MaterialIcon name="shopping-outline" size={15} color="white" />

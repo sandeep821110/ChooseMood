@@ -74,13 +74,13 @@ const CarouselItemComponent = memo(({ item, index }: { item: CarouselItem; index
         />
         {imageLoading && (
           <View style={tw`absolute inset-0 bg-gray-100 justify-center items-center`}>
-            <ActivityIndicator color="#3B82F6" size="small" />
+            <ActivityIndicator color="#7C3AED" size="small" />
           </View>
         )}
         <View style={[tw`absolute inset-x-0 bottom-0 h-20 justify-end pb-4 px-5`, { backgroundColor: 'rgba(0,0,0,0.25)' }]}>
           <View style={tw`bg-white/95 rounded-full px-4 py-2 self-start flex-row items-center gap-1.5 shadow-sm`}>
             <Text style={tw`text-gray-900 text-xs font-black`}>Shop Now</Text>
-            <Text style={tw`text-blue-600 text-sm font-black`}>→</Text>
+            <Text style={tw`text-rose-500 text-sm font-black`}>→</Text>
           </View>
         </View>
       </TouchableOpacity>
@@ -161,7 +161,7 @@ const CarouselSlider = () => {
   if (loading) {
     return (
       <View style={tw`h-[220px] w-full justify-center items-center bg-gray-50 rounded-2xl`}>
-        <ActivityIndicator color="#3B82F6" />
+        <ActivityIndicator color="#7C3AED" />
       </View>
     );
   }

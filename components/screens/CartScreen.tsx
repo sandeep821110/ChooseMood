@@ -122,15 +122,15 @@ const CartScreen = () => {
     const itemTotal = Math.round(productPrice * item.quantity);
 
     return (
-      <View style={tw`bg-white rounded-3xl mb-3 mx-4 overflow-hidden border border-gray-100`}>
+      <View style={tw`bg-white rounded-3xl mb-3 mx-4 overflow-hidden border border-slate-100 shadow-sm`}>
         <View style={tw`flex-row p-3.5`}>
           {/* Image */}
-          <View style={tw`w-24 h-24 bg-gray-50 rounded-2xl overflow-hidden`}>
+          <View style={tw`w-24 h-24 bg-rose-50 rounded-2xl overflow-hidden`}>
             {imageUrl ? (
               <Image source={{ uri: imageUrl }} style={tw`w-full h-full`} resizeMode="cover" />
             ) : (
-              <View style={tw`w-full h-full items-center justify-center bg-gray-100`}>
-                <Icon name="image-outline" size={28} color="#D1D5DB" />
+              <View style={tw`w-full h-full items-center justify-center bg-rose-100`}>
+                <Icon name="image-outline" size={28} color="#C4B5FD" />
               </View>
             )}
           </View>
@@ -143,8 +143,8 @@ const CartScreen = () => {
               </Text>
               <View style={tw`flex-row items-center gap-2 mt-1`}>
                 {item.size && (
-                  <View style={tw`bg-blue-50 px-2 py-0.5 rounded-md border border-blue-100`}>
-                    <Text style={tw`text-blue-600 text-[10px] font-black uppercase`}>Size: {item.size}</Text>
+                  <View style={tw`bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200`}>
+                    <Text style={tw`text-rose-700 text-[10px] font-black uppercase`}>Size: {item.size}</Text>
                   </View>
                 )}
                 {product.category && (
@@ -157,7 +157,7 @@ const CartScreen = () => {
 
             <View style={tw`flex-row justify-between items-end`}>
               <View>
-                <Text style={tw`text-blue-600 text-base font-black`}>₹{formatPrice(productPrice)}</Text>
+                <Text style={tw`text-rose-500 text-base font-extrabold`}>₹{formatPrice(productPrice)}</Text>
                 <Text style={tw`text-gray-400 text-[10px] font-medium`}>per item</Text>
               </View>
               <Text style={tw`text-gray-900 text-base font-black`}>₹{itemTotal}</Text>
@@ -220,9 +220,9 @@ const CartScreen = () => {
         rightElement={
           <TouchableOpacity
             onPress={() => navigation.navigate('Home')}
-            style={tw`bg-gray-100 w-10 h-10 rounded-xl items-center justify-center`}
+            style={tw`bg-rose-100 w-10 h-10 rounded-xl items-center justify-center border border-rose-200`}
           >
-            <Icon name="add" size={22} color="#374151" />
+            <Icon name="add" size={22} color="#6D28D9" />
           </TouchableOpacity>
         }
       />
@@ -238,13 +238,13 @@ const CartScreen = () => {
             <Text style={tw`text-2xl font-black text-gray-900 text-center`}>Connection Error</Text>
             <Text style={tw`text-gray-500 text-center mt-3 text-base px-6 leading-6 font-medium`}>{error}</Text>
             <Text style={tw`text-gray-400 text-center mt-4 text-xs px-8 font-medium`}>Make sure your API endpoint is running</Text>
-            <TouchableOpacity style={tw`mt-8 bg-blue-600 px-10 py-4 rounded-[20px] shadow-lg`} onPress={onRefresh}>
+            <TouchableOpacity style={tw`mt-8 bg-rose-500 px-10 py-4 rounded-[20px] shadow-lg shadow-rose-500/30`} onPress={onRefresh}>
               <Text style={tw`text-white font-black text-base uppercase tracking-widest`}>Try Again</Text>
             </TouchableOpacity>
           </ScrollView>
       ) : loading && cartItems.length === 0 ? (
         <View style={tw`flex-1 justify-center items-center bg-white`}>
-          <ActivityIndicator size="large" color="#3B82F6" />
+          <ActivityIndicator size="large" color="#7C3AED" />
           <Text style={tw`mt-4 text-gray-500 font-medium`}>Loading your cart...</Text>
         </View>
       ) : cartItems.length === 0 ? (
@@ -252,15 +252,15 @@ const CartScreen = () => {
           contentContainerStyle={tw`flex-grow justify-center items-center px-6`}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         >
-          <View style={tw`bg-blue-50 w-24 h-24 rounded-3xl items-center justify-center mb-6`}>
-            <Icon name="cart-outline" size={52} color="#3B82F6" />
+          <View style={tw`bg-rose-100 w-24 h-24 rounded-3xl items-center justify-center mb-6`}>
+            <Icon name="cart-outline" size={52} color="#7C3AED" />
           </View>
           <Text style={tw`text-2xl font-black text-gray-900 text-center`}>Your cart is empty</Text>
           <Text style={tw`text-gray-400 text-center mt-2 text-sm px-8 leading-6`}>
             Looks like you haven't added anything yet. Start exploring!
           </Text>
           <TouchableOpacity
-            style={tw`mt-8 bg-blue-600 px-10 py-4 rounded-2xl`}
+            style={tw`mt-8 bg-rose-500 px-10 py-4 rounded-2xl shadow-lg shadow-rose-500/30`}
             onPress={() => navigation.navigate('Home')}
           >
             <Text style={tw`text-white font-black text-base`}>Start Shopping</Text>
@@ -282,14 +282,14 @@ const CartScreen = () => {
           </View>
 
           {/* Sticky Bottom Checkout Bar */}
-          <View style={tw`bg-white border-t border-gray-100 px-5 pb-6 pt-4`}>
+          <View style={tw`bg-white border-t border-slate-100 px-5 pb-6 pt-4`}>
             <View style={tw`flex-row justify-between items-center mb-3`}>
               <View>
                 <Text style={tw`text-gray-400 text-xs font-medium`}>Total</Text>
-                <Text style={tw`text-blue-600 text-2xl font-black`}>₹{total}</Text>
+                <Text style={tw`text-rose-500 text-2xl font-extrabold`}>₹{total}</Text>
               </View>
               <TouchableOpacity
-                style={tw`bg-blue-600 py-3.5 px-8 rounded-2xl flex-row items-center shadow-lg shadow-blue-600/30`}
+                style={tw`bg-rose-500 py-3.5 px-8 rounded-2xl flex-row items-center shadow-lg shadow-rose-500/30`}
                 onPress={() => navigation.navigate('CheckOut')}
               >
                 <Text style={tw`text-white text-base font-black uppercase tracking-wider mr-2`}>Checkout</Text>

@@ -40,7 +40,7 @@ const Product = () => {
   if (loading && !refreshing) {
     return (
       <View style={tw`flex-1 justify-center items-center bg-white`}>
-        <ActivityIndicator size="large" color="#3B82F6" />
+        <ActivityIndicator size="large" color="#7C3AED" />
       </View>
     )
   }
@@ -49,7 +49,7 @@ const Product = () => {
     return (
       <View style={tw`flex-1 justify-center items-center bg-white p-6`}>
         <Text style={tw`text-red-500 text-base font-bold text-center mb-4`}>{error}</Text>
-        <TouchableOpacity onPress={() => { setLoading(true); setError(null); fetchProducts() }} style={tw`bg-blue-600 px-6 py-3 rounded-xl`}>
+        <TouchableOpacity onPress={() => { setLoading(true); setError(null); fetchProducts() }} style={tw`bg-rose-500 px-6 py-3 rounded-xl shadow-md shadow-rose-500/30`}>
           <Text style={tw`text-white font-bold`}>Retry</Text>
         </TouchableOpacity>
       </View>
@@ -64,7 +64,7 @@ const Product = () => {
         renderItem={({ item }) => <ProductCard product={item} />}
         contentContainerStyle={tw`p-4`}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#3B82F6']} />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#7C3AED']} />
         }
         ListEmptyComponent={
           <View style={tw`mt-20 items-center`}>

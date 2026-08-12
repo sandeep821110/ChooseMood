@@ -18,18 +18,18 @@ const PaymentOption = ({ id, title, icon, subtitle, selectedMethod, onSelect }: 
     onPress={() => onSelect(id)}
     activeOpacity={0.7}
     style={tw`mb-4 p-5 rounded-[30px] border-2 flex-row items-center ${
-      selectedMethod === id ? 'border-blue-600 bg-blue-50' : 'border-gray-100 bg-white'
+      selectedMethod === id ? 'border-rose-500 bg-rose-50' : 'border-gray-100 bg-white'
     }`}
   >
     <View style={tw`w-12 h-12 rounded-2xl bg-gray-100 items-center justify-center mr-4`}>
-      <Icon name={icon} size={24} color={selectedMethod === id ? '#2563EB' : '#4B5563'} />
+      <Icon name={icon} size={24} color={selectedMethod === id ? '#7C3AED' : '#4B5563'} />
     </View>
     <View style={tw`flex-1`}>
       <Text style={tw`text-base font-black text-gray-900`}>{title}</Text>
       <Text style={tw`text-xs text-gray-500 font-medium`}>{subtitle}</Text>
     </View>
     <View style={tw`w-6 h-6 rounded-full border-2 items-center justify-center ${
-      selectedMethod === id ? 'border-blue-600 bg-blue-600' : 'border-gray-300'
+      selectedMethod === id ? 'border-rose-500 bg-rose-500' : 'border-gray-300'
     }`}>
       {selectedMethod === id && <Icon name="checkmark" size={14} color="white" />}
     </View>
@@ -54,6 +54,15 @@ const PaymentScreen = () => {
     }
   };
 
+  const estimateTotal = () => {
+    const items = orderData?.items || [];
+    const sum = items.reduce(
+      (acc: number, it: any) => acc + (Number(it?.price || 0) * Number(it?.quantity || 1)),
+      0
+    );
+    return Math.max(0, Math.round(sum));
+  };
+
   const handlePayment = async () => {
     setLoading(true);
     try {
@@ -64,23 +73,24 @@ const PaymentScreen = () => {
         shippingAddress.email = user.email;
       }
 
+      // Totals are intentionally NOT sent to the server — the order-service
+      // computes amounts authoritatively from the items it has on record.
       const payload = {
         items: orderData?.items || [],
         shippingAddress,
-        totalAmount: orderData?.totalAmount,
         paymentMethod: pm,
-        shippingPrice: 0,
-        itemsPrice: orderData?.itemsPrice || orderData?.subtotal || 0,
         couponCode: orderData?.couponCode || null,
-        couponDiscount: orderData?.couponDiscount || 0,
       };
 
+      // Create the order FIRST so the server owns the totals (COD too).
+      const orderRes = await api.post(API.ORDERS, payload);
+      const createdOrder = orderRes.data?.order || orderRes.data;
+      if (!createdOrder || !createdOrder._id) {
+        throw new Error(orderRes.data?.message || 'Failed to create order');
+      }
+      const serverTotal = Number(createdOrder.totalAmount ?? createdOrder.total ?? 0);
+
       if (pm === 'COD') {
-        const response = await api.post(API.ORDERS, payload);
-        const createdOrder = response.data?.order || response.data;
-        if (!createdOrder || !createdOrder._id) {
-          throw new Error(response.data?.message || 'Failed to create order');
-        }
         await dispatch(clearCartOnServer());
         dispatch(clearCart());
         navigation.reset({
@@ -90,10 +100,10 @@ const PaymentScreen = () => {
         return;
       }
 
-      // Razorpay flow — create Razorpay order FIRST (no orderId — amount only)
-      // so no local order is created unless payment succeeds
+      // Razorpay — create the gateway order via the authoritative orderId path.
+      // The payment-service fetches the order and uses ITS amount, never a client amount.
       const paymentRes = await api.post(`${API.PAYMENTS}/create`, {
-        amount: orderData?.totalAmount,
+        orderId: createdOrder._id,
         currency: 'INR',
       });
       const { data: rzpData, ...rzpRest } = paymentRes.data;
@@ -118,13 +128,13 @@ const PaymentScreen = () => {
         amount: amountInPaise,
         currency: razorpayOrder.currency || 'INR',
         name: 'ChooseMood',
-        description: `Pay ₹${formatPrice(orderData?.totalAmount || 0)}`,
+        description: `Pay ₹${formatPrice(serverTotal || estimateTotal())}`,
         order_id: razorpayOrder.id,
         prefill: {
           email: user?.email || shippingAddress.email || '',
           contact: shippingAddress.phone || '9999999999',
         },
-        theme: { color: '#2563EB' },
+        theme: { color: '#7C3AED' },
         method: {
           upi: true,
           card: true,
@@ -157,25 +167,13 @@ const PaymentScreen = () => {
         throw { isRazorpayError: true, code: rzpError.code, description: rzpError.description, message: rzpError.message || rzpError.description, metadata: rzpError.metadata };
       }
 
-      // Payment succeeded — now create the local order
-      const response = await api.post(API.ORDERS, payload);
-      const createdOrder = response.data?.order || response.data;
-      if (!createdOrder || !createdOrder._id) {
-        throw new Error(response.data?.message || 'Failed to create order after payment');
-      }
-
+      // Verify server-side — marks the order PAID and patches order-service.
       await api.post(`${API.PAYMENTS}/verify`, {
         orderId: createdOrder._id,
         razorpay_order_id: razorpayResult.razorpay_order_id,
         razorpay_payment_id: razorpayResult.razorpay_payment_id,
         razorpay_signature: razorpayResult.razorpay_signature,
       });
-
-      await api.patch(`${API.ORDERS}/${createdOrder._id}/payment`, {
-        paymentStatus: 'PAID',
-        paymentId: razorpayResult.razorpay_payment_id,
-        paymentMethod: 'RAZORPAY',
-      }).catch(() => {});
 
       await dispatch(clearCartOnServer());
       dispatch(clearCart());
@@ -246,32 +244,22 @@ const PaymentScreen = () => {
               <Text style={tw`text-[9px] font-black uppercase tracking-wider text-amber-400`}>TEST MODE</Text>
             </View>
           </View>
-          <Text style={tw`text-white text-4xl font-black mb-4`}>₹{formatPrice(orderData?.totalAmount || 0)}</Text>
+          <Text style={tw`text-white text-4xl font-black mb-4`}>₹{formatPrice(estimateTotal())}</Text>
           <View style={tw`h-px bg-gray-800 mb-4`} />
           <View style={tw`space-y-2 mb-3`}>
             <View style={tw`flex-row justify-between`}>
               <Text style={tw`text-gray-400 text-xs font-bold`}>Subtotal</Text>
-              <Text style={tw`text-white text-xs font-black`}>₹{formatPrice(orderData?.itemsPrice || 0)}</Text>
+              <Text style={tw`text-white text-xs font-black`}>₹{formatPrice(estimateTotal())}</Text>
             </View>
             <View style={tw`flex-row justify-between`}>
               <Text style={tw`text-gray-400 text-xs font-bold`}>Shipping</Text>
-              {orderData?.shippingPrice === 0 ? (
-                <Text style={tw`text-green-400 text-xs font-black`}>FREE</Text>
-              ) : (
-                <Text style={tw`text-white text-xs font-black`}>₹{formatPrice(orderData?.shippingPrice || 0)}</Text>
-              )}
+              <Text style={tw`text-green-400 text-xs font-black`}>FREE</Text>
             </View>
-            {(orderData?.couponDiscount || 0) > 0 && (
-              <View style={tw`flex-row justify-between`}>
-                <Text style={tw`text-gray-400 text-xs font-bold`}>Coupon Discount</Text>
-                <Text style={tw`text-emerald-400 text-xs font-black`}>-₹{formatPrice(orderData?.couponDiscount || 0)}</Text>
-              </View>
-            )}
           </View>
           <View style={tw`h-px bg-gray-800 mb-4`} />
           <View style={tw`flex-row justify-between`}>
             <Text style={tw`text-gray-400 text-xs font-bold`}>{orderData?.items?.length} Items</Text>
-            <Text style={tw`text-blue-400 text-xs font-black uppercase`}>Secure Checkout</Text>
+            <Text style={tw`text-rose-400 text-xs font-black uppercase`}>Secure Checkout</Text>
           </View>
         </View>
 
@@ -295,9 +283,9 @@ const PaymentScreen = () => {
           onSelect={setSelectedMethod}
         />
 
-        <View style={tw`mt-4 bg-blue-50 p-4 rounded-2xl flex-row items-center`}>
-          <Icon name="shield-checkmark" size={20} color="#2563EB" style={tw`mr-3`} />
-          <Text style={tw`text-blue-800 text-[11px] font-bold flex-1`}>
+        <View style={tw`mt-4 bg-rose-50 p-4 rounded-2xl flex-row items-center`}>
+          <Icon name="shield-checkmark" size={20} color="#7C3AED" style={tw`mr-3`} />
+          <Text style={tw`text-rose-800 text-[11px] font-bold flex-1`}>
             Your transaction is secured with end-to-end encryption.
           </Text>
         </View>
@@ -307,14 +295,14 @@ const PaymentScreen = () => {
         <TouchableOpacity
           onPress={handlePayment}
           disabled={loading}
-          style={tw`${loading ? 'bg-gray-300' : 'bg-blue-600'} py-5 rounded-[22px] shadow-lg items-center flex-row justify-center`}
+          style={tw`${loading ? 'bg-gray-300' : 'bg-rose-500'} py-5 rounded-[22px] shadow-lg shadow-rose-500/30 items-center flex-row justify-center`}
         >
           {loading ? (
             <ActivityIndicator color="white" />
           ) : (
             <>
               <Text style={tw`text-white text-lg font-black uppercase tracking-widest mr-2`}>
-                {selectedMethod === 'cod' ? 'Place Order' : `Pay ₹${formatPrice(orderData?.totalAmount || 0)}`}
+                {selectedMethod === 'cod' ? 'Place Order' : `Pay ₹${formatPrice(estimateTotal())}`}
               </Text>
               <Icon name="arrow-forward" size={24} color="white" />
             </>

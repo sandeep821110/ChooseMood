@@ -8,7 +8,7 @@ const RefundPolicyScreen = () => {
   return (
     <SafeAreaView style={tw`flex-1 bg-white`} edges={['top']}>
       <View style={tw`px-5 pt-4 pb-2 flex-row items-center gap-3`}>
-        <Icon name="refresh-outline" size={28} color="#3B82F6" />
+        <Icon name="refresh-outline" size={28} color="#7C3AED" />
         <Text style={tw`text-2xl font-black text-gray-900`}>Refund & Return Policy</Text>
       </View>
       <Text style={tw`text-gray-400 text-xs px-5 mb-4`}>Last updated: May 24, 2026</Text>

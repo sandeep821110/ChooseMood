@@ -37,7 +37,7 @@ const Skeleton: React.FC<{
           width: width as any,
           height,
           borderRadius,
-          backgroundColor: '#E5E7EB',
+          backgroundColor: '#EDE9FE',
           overflow: 'hidden',
           position: 'relative',
         },

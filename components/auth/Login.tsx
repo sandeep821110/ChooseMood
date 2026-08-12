@@ -117,7 +117,7 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, navigation }) => {
   };
 
   return (
-    <View style={tw`flex-1 justify-center p-5 bg-gray-50`}>
+    <View style={tw`flex-1 justify-center p-5 bg-rose-500`}>
       <Modal visible={showSuccess} transparent animationType="fade" statusBarTranslucent>
         <ClothAnimation
           title="Welcome Back!"
@@ -133,14 +133,14 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, navigation }) => {
           placeholder="Email Address"
           value={email}
           onChangeText={setEmail}
-          style={tw`bg-gray-100 rounded-2xl p-4 text-base mb-4 border border-gray-100 text-gray-900`}
+          style={tw`bg-white rounded-2xl p-4 text-base mb-4 border border-slate-200 text-gray-900`}
           keyboardType="email-address"
           autoCapitalize="none"
           editable={!otpSent}
         />
 
         {!otpSent ? (
-          <TouchableOpacity style={tw`${loading ? 'bg-blue-300' : 'bg-blue-600'} rounded-2xl p-4 items-center shadow-md`} onPress={sendOtp} disabled={loading}>
+          <TouchableOpacity style={tw`${loading ? 'bg-rose-300' : 'bg-rose-500'} rounded-2xl p-4 items-center shadow-md shadow-rose-500/30`} onPress={sendOtp} disabled={loading}>
             {loading ? <ActivityIndicator color="#fff" /> : <Text style={tw`text-white text-lg font-black uppercase tracking-widest`}>Send OTP</Text>}
           </TouchableOpacity>
         ) : (
@@ -149,17 +149,17 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, navigation }) => {
               placeholder="Enter 6-digit OTP"
               value={otp}
               onChangeText={setOtp}
-              style={tw`bg-gray-100 rounded-2xl p-4 text-base mb-4 border border-gray-200 text-gray-900 text-center tracking-widest font-black`}
+              style={tw`bg-white rounded-2xl p-4 text-base mb-4 border border-slate-200 text-gray-900 text-center tracking-widest font-black`}
               keyboardType="number-pad"
               maxLength={6}
               autoFocus={true}
             />
-            <TouchableOpacity style={tw`${loading ? 'bg-green-300' : 'bg-green-600'} rounded-2xl p-4 items-center shadow-md`} onPress={verifyOtp} disabled={loading}>
+            <TouchableOpacity style={tw`${loading ? 'bg-rose-300' : 'bg-rose-500'} rounded-2xl p-4 items-center shadow-md shadow-rose-500/30`} onPress={verifyOtp} disabled={loading}>
               {loading ? <ActivityIndicator color="#fff" /> : <Text style={tw`text-white text-lg font-black uppercase tracking-widest`}>Verifying...</Text>}
             </TouchableOpacity>
             <View style={tw`flex-row justify-between mt-6 px-1`}>
               <TouchableOpacity onPress={resendOtp} disabled={loading}>
-                <Text style={tw`text-blue-600 font-bold`}>Resend OTP</Text>
+                <Text style={tw`text-rose-500 font-bold`}>Resend OTP</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => { setOtpSent(false); setOtp(''); }} disabled={loading}>
                 <Text style={tw`text-gray-500 font-bold`}>Change Email</Text>
@@ -170,7 +170,7 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, navigation }) => {
 
         <TouchableOpacity onPress={() => nav.navigate('SignUp')} style={tw`mt-6`}>
           <Text style={tw`text-center text-gray-500`}>
-            Don't have an account? <Text style={tw`text-blue-600 font-bold`}>Create One</Text>
+            Don't have an account? <Text style={tw`text-rose-500 font-bold`}>Create One</Text>
           </Text>
         </TouchableOpacity>
       </View>

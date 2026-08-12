@@ -4,6 +4,7 @@ import cartReducer from './cartSlice';
 import wishlistReducer from './wishlistSlice';
 import addressReducer from './addressSlice';
 import orderReducer from './orderSlice';
+import reviewReducer from './reviewSlice';
 
 export const store = configureStore({
   reducer: {
@@ -12,6 +13,7 @@ export const store = configureStore({
     wishlist: wishlistReducer,
     address: addressReducer,
     orders: orderReducer,
+    reviews: reviewReducer,
   },
 });
 

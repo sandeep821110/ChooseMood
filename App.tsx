@@ -33,6 +33,7 @@ import InvoiceScreen from './components/screens/InvoiceScreen';
 import PrivacyPolicyScreen from './components/screens/PrivacyPolicyScreen';
 import RefundPolicyScreen from './components/screens/RefundPolicyScreen';
 import TermsOfServiceScreen from './components/screens/TermsOfServiceScreen';
+import WriteReviewScreen from './components/screens/WriteReviewScreen';
 
 const TAB_ICONS: Record<string, string> = {
   Home: 'home-outline',
@@ -59,7 +60,7 @@ function MainTabs() {
       screenOptions={({ route }) => ({
         tabBarIcon: ({ color, size }: { color: string; size: number }) =>
           renderTabIcon(route.name, color, size),
-        tabBarActiveTintColor: '#2563EB',
+        tabBarActiveTintColor: '#7C3AED',
         tabBarInactiveTintColor: '#9CA3AF',
         tabBarStyle: {
           height: 60,
@@ -138,6 +139,7 @@ function AppContent() {
               <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} options={{ title: 'Privacy Policy' }} />
               <Stack.Screen name="RefundPolicy" component={RefundPolicyScreen} options={{ title: 'Refund Policy' }} />
               <Stack.Screen name="TermsOfService" component={TermsOfServiceScreen} options={{ title: 'Terms of Service' }} />
+              <Stack.Screen name="WriteReview" component={WriteReviewScreen} options={{ headerShown: false }} />
             </>
           )}
         </Stack.Navigator>

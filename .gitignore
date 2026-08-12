@@ -41,6 +41,12 @@ node_modules/
 npm-debug.log
 yarn-error.log
 
+# Environment (react-native-config) — never commit real URLs or secrets
+.env
+.env.*
+!.env.example
+keystore.properties
+
 # fastlane
 #
 # It is recommended to not store the screenshots in the git repo. Instead, use fastlane to re-generate the

@@ -90,7 +90,7 @@ const SignUp: React.FC<SignUpProps> = ({ navigation, onLoginSuccess }) => {
   };
 
   return (
-    <SafeAreaView style={tw`flex-1 bg-gray-50`}>
+    <SafeAreaView style={tw`flex-1 bg-rose-500`}>
       <Modal visible={showSuccess} transparent animationType="fade" statusBarTranslucent>
         <ClothAnimation
           title="Account Created!"
@@ -111,37 +111,37 @@ const SignUp: React.FC<SignUpProps> = ({ navigation, onLoginSuccess }) => {
             <>
               <View style={tw`mb-4`}>
                 <Text style={tw`text-sm font-bold text-gray-700 mb-2 ml-1`}>Full Name</Text>
-                <TextInput placeholder="John Doe" value={name} onChangeText={setName} style={tw`bg-gray-100 rounded-2xl p-4 text-base border border-gray-100 text-gray-900`} />
+                <TextInput placeholder="John Doe" value={name} onChangeText={setName} style={tw`bg-white rounded-2xl p-4 text-base border border-slate-200 text-gray-900`} />
               </View>
               <View style={tw`mb-6`}>
                 <Text style={tw`text-sm font-bold text-gray-700 mb-2 ml-1`}>Email Address</Text>
-                <TextInput placeholder="example@mail.com" value={email} onChangeText={setEmail} style={tw`bg-gray-100 rounded-2xl p-4 text-base border border-gray-100 text-gray-900`} keyboardType="email-address" autoCapitalize="none" />
+                <TextInput placeholder="example@mail.com" value={email} onChangeText={setEmail} style={tw`bg-white rounded-2xl p-4 text-base border border-slate-200 text-gray-900`} keyboardType="email-address" autoCapitalize="none" />
               </View>
-              <TouchableOpacity style={tw`${loading ? 'bg-blue-300' : 'bg-blue-600'} rounded-2xl p-4 items-center shadow-md`} onPress={sendOtpSignup} disabled={loading}>
+              <TouchableOpacity style={tw`${loading ? 'bg-rose-300' : 'bg-rose-500'} rounded-2xl p-4 items-center shadow-md shadow-rose-500/30`} onPress={sendOtpSignup} disabled={loading}>
                 {loading ? <ActivityIndicator color="#fff" /> : <Text style={tw`text-white text-lg font-black uppercase tracking-widest`}>Sign Up</Text>}
               </TouchableOpacity>
             </>
           ) : (
             <>
               <View style={tw`items-center mb-6`}>
-                <View style={tw`bg-blue-50 p-4 rounded-full mb-4`}>
-                  <Icon name="mail-open-outline" size={40} color="#2563EB" />
+                <View style={tw`bg-rose-100 p-4 rounded-full mb-4`}>
+                  <Icon name="mail-open-outline" size={40} color="#7C3AED" />
                 </View>
                 <Text style={tw`text-gray-600 text-center px-4`}>We've sent a code to <Text style={tw`font-bold text-gray-900`}>{email}</Text></Text>
               </View>
-              <TextInput placeholder="000000" value={otp} onChangeText={setOtp} style={tw`bg-gray-100 rounded-2xl p-4 text-2xl mb-6 border border-gray-200 text-gray-900 text-center tracking-widest font-black`} keyboardType="number-pad" maxLength={6} autoFocus={true} />
-              <TouchableOpacity style={tw`${loading ? 'bg-green-300' : 'bg-green-600'} rounded-2xl p-4 items-center shadow-md`} onPress={verifyOtp} disabled={loading}>
+              <TextInput placeholder="000000" value={otp} onChangeText={setOtp} style={tw`bg-white rounded-2xl p-4 text-2xl mb-6 border border-slate-200 text-gray-900 text-center tracking-widest font-black`} keyboardType="number-pad" maxLength={6} autoFocus={true} />
+              <TouchableOpacity style={tw`${loading ? 'bg-rose-300' : 'bg-rose-500'} rounded-2xl p-4 items-center shadow-md shadow-rose-500/30`} onPress={verifyOtp} disabled={loading}>
                 {loading ? <ActivityIndicator color="#fff" /> : <Text style={tw`text-white text-lg font-black uppercase tracking-widest`}>Verify OTP</Text>}
               </TouchableOpacity>
               <View style={tw`flex-row justify-between mt-6 px-1`}>
-                <TouchableOpacity onPress={resendOtp} disabled={loading}><Text style={tw`text-blue-600 font-bold`}>Resend Code</Text></TouchableOpacity>
+                <TouchableOpacity onPress={resendOtp} disabled={loading}><Text style={tw`text-rose-500 font-bold`}>Resend Code</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => setOtpSent(false)} disabled={loading}><Text style={tw`text-gray-500 font-bold`}>Edit Details</Text></TouchableOpacity>
               </View>
             </>
           )}
 
           <TouchableOpacity onPress={() => navigation.navigate('Login')} style={tw`mt-8`}>
-            <Text style={tw`text-center text-gray-500`}>Already have an account? <Text style={tw`text-blue-600 font-bold`}>Login</Text></Text>
+            <Text style={tw`text-center text-gray-500`}>Already have an account? <Text style={tw`text-rose-500 font-bold`}>Login</Text></Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

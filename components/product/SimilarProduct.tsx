@@ -54,7 +54,7 @@ const SimilarProduct: React.FC<SimilarProductProps> = ({ categoryId, subCategory
   if (loading) {
     return (
       <View style={tw`p-4 items-center`}>
-        <ActivityIndicator color="#3B82F6" />
+        <ActivityIndicator color="#7C3AED" />
       </View>
     );
   }
@@ -65,7 +65,7 @@ const SimilarProduct: React.FC<SimilarProductProps> = ({ categoryId, subCategory
         <Text style={tw`text-red-500 text-xs font-bold text-center`}>{error}</Text>
         <TouchableOpacity
           onPress={() => setRetryCount(c => c + 1)}
-          style={tw`mt-3 bg-blue-600 px-6 py-2 rounded-xl`}
+          style={tw`mt-3 bg-rose-500 px-6 py-2 rounded-xl shadow-md shadow-rose-500/30`}
         >
           <Text style={tw`text-white font-bold text-xs`}>Retry</Text>
         </TouchableOpacity>
@@ -80,7 +80,7 @@ const SimilarProduct: React.FC<SimilarProductProps> = ({ categoryId, subCategory
       <View style={tw`flex-row justify-between items-center px-4 mb-4`}>
         <Text style={tw`text-gray-900 text-xl font-black`}>Similar Products</Text>
         <TouchableOpacity onPress={() => navigation.navigate('Categories', { category: categoryId })}>
-          <Text style={tw`text-blue-600 font-bold text-xs`}>SEE ALL</Text>
+          <Text style={tw`text-rose-500 font-bold text-xs`}>SEE ALL</Text>
         </TouchableOpacity>
       </View>
 

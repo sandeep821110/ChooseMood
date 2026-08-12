@@ -14,13 +14,13 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ title, subtitle, showBack, onBack, rightElement, style }) => {
   return (
-    <View style={[tw`px-6 py-5 flex-row items-center bg-white border-b border-gray-50`, style]}>
+    <View style={[tw`px-6 py-5 flex-row items-center bg-white border-b border-slate-100`, style]}>
       {showBack && (
         <TouchableOpacity
           onPress={onBack}
-          style={tw`bg-gray-100 p-2 rounded-xl mr-4`}
+          style={tw`bg-rose-100 p-2 rounded-xl mr-4 border border-rose-200`}
         >
-          <Icon name="chevron-back" size={24} color="#1F2937" />
+          <Icon name="chevron-back" size={24} color="#6D28D9" />
         </TouchableOpacity>
       )}
       <View style={tw`flex-1`}>

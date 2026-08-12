@@ -169,14 +169,14 @@ const CategoryScreen = () => {
                 onPress={() => { setSelectedCategory(cat.id); setSelectedSubCategory(null); setSelectedFashionGroup(null); }}
                 style={tw`items-center mb-6 py-2`}
               >
-                <View style={tw`w-13 h-13 rounded-2xl items-center justify-center mb-1.5 ${selectedCategory === cat.id ? 'bg-blue-600 shadow-lg' : 'bg-gray-900 border border-gray-800'}`}>
+                <View style={tw`w-13 h-13 rounded-2xl items-center justify-center mb-1.5 ${selectedCategory === cat.id ? 'bg-rose-500 shadow-lg' : 'bg-gray-900 border border-gray-800'}`}>
                   <Icon name={cat.icon} size={22} color={selectedCategory === cat.id ? 'white' : '#9CA3AF'} />
                 </View>
                 <Text style={tw`text-[9px] font-black ${selectedCategory === cat.id ? 'text-white' : 'text-gray-500'} uppercase tracking-tighter text-center px-1`}>
                   {cat.name}
                 </Text>
                 {selectedCategory === cat.id && (
-                  <View style={tw`absolute right-0 top-1/2 -translate-y-3 w-1.5 h-6 bg-blue-500 rounded-l-full`} />
+                  <View style={tw`absolute right-0 top-1/2 -translate-y-3 w-1.5 h-6 bg-rose-500 rounded-l-full`} />
                 )}
               </TouchableOpacity>
             ))}
@@ -199,9 +199,9 @@ const CategoryScreen = () => {
               onPress={() => setShowFilters(!showFilters)}
               style={tw`flex-row items-center bg-gray-100 px-3 py-2 rounded-xl`}
             >
-              <Icon name="options-outline" size={16} color={hasFilters ? '#2563EB' : '#374151'} />
-              <Text style={tw`ml-1.5 text-[11px] font-bold ${hasFilters ? 'text-blue-600' : 'text-gray-700'}`}>Filter</Text>
-              {hasFilters && <View style={tw`w-2 h-2 rounded-full bg-blue-500 ml-1.5`} />}
+              <Icon name="options-outline" size={16} color={hasFilters ? '#7C3AED' : '#374151'} />
+              <Text style={tw`ml-1.5 text-[11px] font-bold ${hasFilters ? 'text-rose-500' : 'text-gray-700'}`}>Filter</Text>
+              {hasFilters && <View style={tw`w-2 h-2 rounded-full bg-rose-500 ml-1.5`} />}
             </TouchableOpacity>
           </View>
 
@@ -216,7 +216,7 @@ const CategoryScreen = () => {
                 <TouchableOpacity
                   key={r.label}
                   onPress={() => setPriceRange(i)}
-                  style={tw`px-3.5 py-1.5 rounded-full mr-2 ${priceRange === i ? 'bg-blue-600' : 'bg-gray-100'}`}
+                  style={tw`px-3.5 py-1.5 rounded-full mr-2 ${priceRange === i ? 'bg-rose-500' : 'bg-slate-100'}`}
                 >
                   <Text style={tw`text-[11px] font-bold ${priceRange === i ? 'text-white' : 'text-gray-700'}`}>{r.label}</Text>
                 </TouchableOpacity>
@@ -236,11 +236,11 @@ const CategoryScreen = () => {
                   key={sub.id}
                   onPress={() => setSelectedFashionGroup(selectedFashionGroup === sub.id ? null : sub.id)}
                   style={tw`flex-row items-center mr-2 px-3.5 py-2 rounded-full border ${
-                    selectedFashionGroup === sub.id ? 'border-blue-500 bg-blue-50' : 'border-gray-200 bg-white'
+                    selectedFashionGroup === sub.id ? 'border-rose-500 bg-rose-50' : 'border-slate-200 bg-white'
                   }`}
                 >
-                  <Icon name={sub.icon} size={13} color={selectedFashionGroup === sub.id ? '#2563EB' : '#6B7280'} />
-                  <Text style={tw`ml-1.5 text-[11px] font-bold ${selectedFashionGroup === sub.id ? 'text-blue-600' : 'text-gray-600'}`}>{sub.name}</Text>
+                  <Icon name={sub.icon} size={13} color={selectedFashionGroup === sub.id ? '#7C3AED' : '#6B7280'} />
+                  <Text style={tw`ml-1.5 text-[11px] font-bold ${selectedFashionGroup === sub.id ? 'text-rose-500' : 'text-gray-600'}`}>{sub.name}</Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
@@ -256,18 +256,18 @@ const CategoryScreen = () => {
                 {(subCategories.length > 0 || selectedSubCategory) && (
                   <TouchableOpacity
                     onPress={() => { setSelectedSubCategory(null); setSelectedFashionGroup(null) }}
-                    style={tw`px-3 py-1.5 rounded-full mr-2 ${!selectedSubCategory && !selectedFashionGroup ? 'bg-blue-100' : 'bg-gray-100'}`}
+                    style={tw`px-3 py-1.5 rounded-full mr-2 ${!selectedSubCategory && !selectedFashionGroup ? 'bg-rose-100' : 'bg-slate-100'}`}
                   >
-                    <Text style={tw`text-[11px] font-bold ${!selectedSubCategory && !selectedFashionGroup ? 'text-blue-600' : 'text-gray-600'}`}>All</Text>
+                    <Text style={tw`text-[11px] font-bold ${!selectedSubCategory && !selectedFashionGroup ? 'text-rose-500' : 'text-gray-600'}`}>All</Text>
                   </TouchableOpacity>
                 )}
                 {subCategories.map(sub => (
                   <TouchableOpacity
                     key={sub}
                     onPress={() => setSelectedSubCategory(sub)}
-                    style={tw`px-3 py-1.5 rounded-full mr-2 ${selectedSubCategory === sub ? 'bg-blue-100' : 'bg-gray-100'}`}
+                    style={tw`px-3 py-1.5 rounded-full mr-2 ${selectedSubCategory === sub ? 'bg-rose-100' : 'bg-slate-100'}`}
                   >
-                    <Text style={tw`text-[11px] font-bold ${selectedSubCategory === sub ? 'text-blue-600' : 'text-gray-600'}`}>{sub}</Text>
+                    <Text style={tw`text-[11px] font-bold ${selectedSubCategory === sub ? 'text-rose-500' : 'text-gray-600'}`}>{sub}</Text>
                   </TouchableOpacity>
                 ))}
               </ScrollView>
@@ -290,26 +290,26 @@ const CategoryScreen = () => {
           {hasFilters && (
             <View style={tw`px-4 py-2 flex-row flex-wrap items-center gap-1.5`}>
               {priceRange > 0 && (
-                <View style={tw`flex-row items-center bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200`}>
-                  <Text style={tw`text-[10px] font-bold text-blue-600`}>{activePrice.label}</Text>
+                <View style={tw`flex-row items-center bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200`}>
+                  <Text style={tw`text-[10px] font-bold text-rose-500`}>{activePrice.label}</Text>
                   <TouchableOpacity onPress={() => setPriceRange(0)} style={tw`ml-1.5`}>
-                    <Icon name="close-circle" size={13} color="#3B82F6" />
+                    <Icon name="close-circle" size={13} color="#7C3AED" />
                   </TouchableOpacity>
                 </View>
               )}
               {selectedSubCategory && (
-                <View style={tw`flex-row items-center bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200`}>
-                  <Text style={tw`text-[10px] font-bold text-blue-600`}>{selectedSubCategory}</Text>
+                <View style={tw`flex-row items-center bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200`}>
+                  <Text style={tw`text-[10px] font-bold text-rose-500`}>{selectedSubCategory}</Text>
                   <TouchableOpacity onPress={() => setSelectedSubCategory(null)} style={tw`ml-1.5`}>
-                    <Icon name="close-circle" size={13} color="#3B82F6" />
+                    <Icon name="close-circle" size={13} color="#7C3AED" />
                   </TouchableOpacity>
                 </View>
               )}
               {selectedFashionGroup && (
-                <View style={tw`flex-row items-center bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200`}>
-                  <Text style={tw`text-[10px] font-bold text-blue-600`}>{selectedFashionGroup}</Text>
+                <View style={tw`flex-row items-center bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200`}>
+                  <Text style={tw`text-[10px] font-bold text-rose-500`}>{selectedFashionGroup}</Text>
                   <TouchableOpacity onPress={() => setSelectedFashionGroup(null)} style={tw`ml-1.5`}>
-                    <Icon name="close-circle" size={13} color="#3B82F6" />
+                    <Icon name="close-circle" size={13} color="#7C3AED" />
                   </TouchableOpacity>
                 </View>
               )}
@@ -332,7 +332,7 @@ const CategoryScreen = () => {
                 <Icon name="cloud-offline-outline" size={32} color="#EF4444" />
               </View>
               <Text style={tw`text-red-500 text-sm font-bold text-center mb-4`}>{error}</Text>
-              <TouchableOpacity onPress={fetchProducts} style={tw`bg-blue-600 px-8 py-3 rounded-xl`}>
+              <TouchableOpacity onPress={fetchProducts} style={tw`bg-rose-500 px-8 py-3 rounded-xl`}>
                 <Text style={tw`text-white font-bold text-sm`}>Retry</Text>
               </TouchableOpacity>
             </View>
@@ -349,8 +349,8 @@ const CategoryScreen = () => {
               )}
               ListEmptyComponent={
                 <View style={tw`flex-1 items-center justify-center mt-16`}>
-                  <View style={tw`bg-gray-100 w-16 h-16 rounded-2xl items-center justify-center mb-3`}>
-                    <Icon name="search-outline" size={32} color="#9CA3AF" />
+                  <View style={tw`bg-rose-100 w-16 h-16 rounded-2xl items-center justify-center mb-3`}>
+                    <Icon name="search-outline" size={32} color="#7C3AED" />
                   </View>
                   <Text style={tw`text-gray-400 text-sm font-bold`}>No products found</Text>
                 </View>
